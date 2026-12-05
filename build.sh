@@ -19,5 +19,6 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 # Sign locally; macOS may ask for Accessibility permission again after rebuilding.
+xattr -d com.apple.FinderInfo "$APP" 2>/dev/null || true
 codesign --force --sign - "$APP" >/dev/null
 printf 'Built %s\n' "$APP"
