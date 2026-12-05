@@ -1,9 +1,95 @@
-# Clipboard Shelf
+<div align="center">
 
-A small, local, text and image clipboard history for macOS. Open `build/Clipboard Shelf.app` and look for the clipboard icon in the menu bar. Copy text or an image in any app, click the icon or press **Option-V**, and search or choose an item. Option-V works while Clipboard Shelf is running and replaces the usual Option-V character shortcut in other apps. Clicking the text attempts to paste it into the app and field you were using before opening the menu. The overlapping-squares button copies without pasting; the trash button deletes an item. The gear menu sets the history limit, clears history, and quits.
+# 📋 ClipNest
 
-For automatic pasting, allow Clipboard Shelf in System Settings → Privacy & Security → Accessibility. Click an item once to trigger the permission prompt, then return to the desired field and try again. If macOS does not show the app, add the app bundle with the + button. Copy-only does not require Accessibility permission. The receiving app must still have a suitable focused field and accept Command-V. Secure fields or apps may block synthetic events. A rebuild or moving the app can require reauthorizing it.
+### Your clipboard deserves a little memory. 🧠✨
 
-History is stored on this Mac in `~/Library/Application Support/Clipboard Shelf/history.json`, protected by normal user file permissions but not separately encrypted. Text up to 1 MB and images up to 10 MB (before conversion) are saved. Images are stored as PNG and may use substantial disk space. Common concealed, transient, and password-manager pasteboard markers are skipped, but applications do not always identify sensitive content; passwords or other private text can still be recorded. Clear history from the gear menu; clearing does not clear the current system clipboard. The app does not record clipboard changes while it is closed, and changes that occur faster than its half-second polling interval may be missed. Files, formatting, and other clipboard content are not preserved. Images are pasted as PNG; some apps may not accept that format. There is no network feature.
+Copy something. Copy something else. Find both again.
 
-To rebuild, run `./build.sh` in this folder with Xcode command-line tools installed. Launch the resulting app from `build`. To start it at login, add the app in System Settings → General → Login Items. The app is locally ad-hoc signed, not notarized; macOS may require opening it via Control-click → Open. The built-in history checks can be run with `build/Clipboard\ Shelf.app/Contents/MacOS/Clipboard\ Shelf --self-test` while the app is closed; they use a temporary history file.
+A tiny, local macOS menu-bar clipboard history for **text and images**.<br>
+The app itself is currently named **Clipboard Shelf**.
+
+[🚀 Get started](#-get-started) · [🎮 How to use it](#-how-to-use-it) · [🔐 Privacy](#-privacy--permissions) · [🛠️ Contribute](#%EF%B8%8F-contributing)
+
+</div>
+
+---
+
+## ✨ The good stuff
+
+- 📋 **Remember text and images** in a searchable menu-bar list.
+- ⚡ **Option + V** opens your history from anywhere while the app is running.
+- 🪄 **Click an item to paste** it into your previous app, or use the copy button to paste it yourself.
+- 🔍 **Find it fast** with search. Image items can be found by searching for “Image.”
+- 🧹 **Keep it tidy** with duplicate removal, individual delete, clear history, and a choice of history limits.
+- 🏠 **Keep it local.** Your history stays on your Mac; the app has no network feature.
+
+## 🚀 Get started
+
+You'll need a Mac with Apple's Swift toolchain (install Xcode or the Command Line Tools). The app has been built on macOS 27.2; other versions haven't been verified. There isn't a prebuilt download yet.
+
+1. Download this repository with **Code → Download ZIP** and unzip it, or clone it with Git.
+2. Open Terminal, type `cd ` (with a space), drag the project folder into Terminal, and press Return.
+3. Build and open the app:
+
+   ```bash
+   ./build.sh
+   open "build/Clipboard Shelf.app"
+   ```
+
+4. Look for the 📋 icon in your menu bar. Copy something, then press **Option + V**!
+
+The app is locally signed and is not notarized. If macOS blocks it, Control-click the app in Finder and choose **Open**. Keep it running to collect clipboard changes; add it to **System Settings → General → Login Items** if you'd like it to start with your Mac.
+
+## 🎮 How to use it
+
+| You want to… | Do this |
+| --- | --- |
+| Open your history | Press **Option + V** or click the menu-bar icon |
+| Paste an item | Focus your destination field, open ClipNest, then click the item |
+| Copy without pasting | Click the overlapping-squares button beside the item, then use **Command + V** |
+| Find something | Type in the search box |
+| Remove an item | Click its trash button |
+| Change the limit or clear history | Open the gear menu |
+
+Option + V is a global shortcut while the app is running, so it takes over the usual Option + V character shortcut. Another app using the same shortcut can prevent registration.
+
+<details>
+<summary>🔑 Why does paste need permission?</summary>
+
+To return to the previous app and send Command + V, macOS requires Accessibility permission. When prompted, enable **Clipboard Shelf** in **System Settings → Privacy & Security → Accessibility** (called **Device Control and Data Access** on some macOS versions), then return to your field and try again. Copy-only works without this permission.
+
+If permission appears enabled but the app keeps asking, macOS may have saved permission for an older ad-hoc-signed build. Quit the app, remove its entry in that settings list, add the current `Clipboard Shelf.app` with **+**, and enable it. If the old entry persists, the targeted command `tccutil reset Accessibility local.clipboardshelf.app` resets this app's Accessibility approval; then reopen it and grant access again. Rebuilding may require repeating this step.
+
+</details>
+
+<details>
+<summary>💡 What can and can't it remember?</summary>
+
+Text up to 1 MB and images up to 10 MB before conversion are supported. Images are saved as PNG; some apps may not accept that format. Files, rich-text formatting, and other clipboard formats aren't preserved. Changes made while the app is closed, or several changes within its half-second polling interval, can be missed. Pasting depends on the previous app having a suitable focused field and accepting synthetic Command + V.
+
+</details>
+
+## 🔐 Privacy & permissions
+
+Your history is stored at `~/Library/Application Support/Clipboard Shelf/history.json` using normal user file permissions; it is **not separately encrypted**. Images can take up significant disk space. Clearing history doesn't clear the current system clipboard.
+
+The app skips several common concealed, transient, and password-manager pasteboard markers. Not every app marks sensitive content, so passwords or other private text **can still be saved**. Delete anything you don't want retained.
+
+## 🧪 Project status
+
+This is an early native Swift/AppKit and SwiftUI app. The history self-test checks deduplication, limits, persistence, deletion, and image persistence:
+
+```bash
+"build/Clipboard Shelf.app/Contents/MacOS/Clipboard Shelf" --self-test
+```
+
+Run it while the app is closed. It uses a temporary history file and resets the saved history limit to its default. Automatic pasting has worked on the original Mac after fixing a stale Accessibility grant. Global shortcut and image pasting haven't yet been independently verified end to end across apps or macOS versions.
+
+## 🛠️ Contributing
+
+Ideas, fixes, and thoughtful improvements are welcome! Open an issue to discuss a bigger change, or fork the repo and send a pull request. Please keep clipboard contents local and avoid committing personal data, build artifacts, or secrets. 💛
+
+## 📄 License
+
+[MIT](LICENSE) — make something fun with it. ✨
