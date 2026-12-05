@@ -7,7 +7,8 @@ struct Clip: Codable, Identifiable, Equatable {
     let id: UUID
     let text: String
     let date: Date
-    init(_ text: String) { self.id = UUID(); self.text = text; self.date = Date() }
+    let image: Data?
+    init(_ text: String, image: Data? = nil) { self.id = UUID(); self.text = text; self.date = Date(); self.image = image }
 }
 
 final class History: ObservableObject {
@@ -34,10 +35,15 @@ final class History: ObservableObject {
         guard board.changeCount != changeCount else { return }
         changeCount = board.changeCount
         let types = Set((board.pasteboardItems ?? []).flatMap { $0.types.map(\.rawValue) })
-        guard types.isDisjoint(with: Self.excludedTypes), let text = board.string(forType: .string), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, text.utf8.count <= 1_000_000 else { return }
-        add(text)
+        guard types.isDisjoint(with: Self.excludedTypes) else { return }
+        if let image = board.data(forType: .png) ?? board.data(forType: .tiff), !image.isEmpty, image.count <= 10_000_000, let decoded = NSImage(data: image), let tiff = decoded.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff), let png = rep.representation(using: .png, properties: [:]) {
+            addImage(png)
+        } else if let text = board.string(forType: .string), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, text.utf8.count <= 1_000_000 {
+            add(text)
+        }
     }
-    func add(_ text: String) { clips.removeAll { $0.text == text }; clips.insert(Clip(text), at: 0); trim(); save() }
+    func add(_ text: String) { clips.removeAll { $0.image == nil && $0.text == text }; clips.insert(Clip(text), at: 0); trim(); save() }
+    func addImage(_ data: Data) { clips.removeAll { $0.image == data }; clips.insert(Clip("", image: data), at: 0); trim(); save() }
     func remove(_ clip: Clip) { clips.removeAll { $0.id == clip.id }; save() }
     func clear() { clips.removeAll(); save() }
     private func trim() { if clips.count > limit { clips.removeLast(clips.count - limit) } }
@@ -49,7 +55,7 @@ final class History: ObservableObject {
             try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
         } catch { NSLog("Clipboard Shelf: failed to save history: %@", error.localizedDescription) }
     }
-    func copy(_ clip: Clip) { let b = NSPasteboard.general; b.clearContents(); b.setString(clip.text, forType: .string); changeCount = b.changeCount; add(clip.text) }
+    func copy(_ clip: Clip) { let b = NSPasteboard.general; b.clearContents(); if let image = clip.image { b.setData(image, forType: .png) } else { b.setString(clip.text, forType: .string) }; changeCount = b.changeCount; if let image = clip.image { addImage(image) } else { add(clip.text) } }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -124,7 +130,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct ContentView: View {
     @ObservedObject var history: History
     let delegate: AppDelegate
-    private var filtered: [Clip] { history.query.isEmpty ? history.clips : history.clips.filter { $0.text.localizedCaseInsensitiveContains(history.query) } }
+    private var filtered: [Clip] { history.query.isEmpty ? history.clips : history.clips.filter { ($0.image == nil ? $0.text : "Image").localizedCaseInsensitiveContains(history.query) } }
     var body: some View {
         VStack(spacing: 0) {
             HStack { Image(systemName: "clipboard").foregroundStyle(.tint); Text("Clipboard Shelf").font(.headline); Spacer(); Menu { Picker("History limit", selection: $history.limit) { ForEach([10, 25, 50, 100, 250, 500], id: \.self) { Text("\($0) items").tag($0) } }; Divider(); Button("Accessibility Settings…") { delegate.requestAccessibility() }; Button("Clear History…", role: .destructive) { history.showClear = true }.disabled(history.clips.isEmpty); Divider(); Button("Quit Clipboard Shelf") { NSApp.terminate(nil) } } label: { Image(systemName: "gearshape") }.menuStyle(.borderlessButton).fixedSize().help("Settings") }.padding([.horizontal, .top], 14).padding(.bottom, 10)
@@ -133,7 +139,7 @@ struct ContentView: View {
             if filtered.isEmpty { Spacer(); VStack(spacing: 8) { Image(systemName: "doc.on.clipboard").font(.largeTitle).foregroundStyle(.tertiary); Text(history.query.isEmpty ? "Your clipboard is empty" : "No matching items").foregroundStyle(.secondary); if history.query.isEmpty { Text("Copy some text to see it here.").font(.caption).foregroundStyle(.tertiary) } }; Spacer() }
             else { ScrollView { LazyVStack(spacing: 1) { ForEach(filtered) { clip in
                 HStack(alignment: .center, spacing: 8) {
-                    Button { delegate.paste(clip) } label: { VStack(alignment: .leading, spacing: 4) { Text(clip.text.replacingOccurrences(of: "\n", with: " ")).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading); Text(clip.date, style: .relative).font(.caption2).foregroundStyle(.secondary) }.contentShape(Rectangle()) }.buttonStyle(.plain).help("Paste into the previous app")
+                    Button { delegate.paste(clip) } label: { VStack(alignment: .leading, spacing: 4) { if let data = clip.image, let image = NSImage(data: data) { HStack { Image(nsImage: image).resizable().aspectRatio(contentMode: .fit).frame(width: 54, height: 40).clipShape(RoundedRectangle(cornerRadius: 4)); Text("Image").foregroundStyle(.secondary) } } else { Text(clip.text.replacingOccurrences(of: "\n", with: " ")).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading) }; Text(clip.date, style: .relative).font(.caption2).foregroundStyle(.secondary) }.contentShape(Rectangle()) }.buttonStyle(.plain).help("Paste into the previous app")
                     Button { history.copy(clip) } label: { Image(systemName: "doc.on.doc") }.buttonStyle(.borderless).help("Copy only")
                     Button { history.remove(clip) } label: { Image(systemName: "trash") }.buttonStyle(.borderless).help("Delete from history")
                 }.padding(.horizontal, 14).padding(.vertical, 9)
@@ -155,10 +161,12 @@ if CommandLine.arguments.contains("--self-test") {
     let restored = History(file: url, monitor: false)
     precondition(restored.clips == h.clips, "Persistence failed")
     restored.remove(restored.clips[0]); precondition(restored.clips.count == 9, "Delete failed")
+    let sample = Data([1, 2, 3]); restored.addImage(sample); restored.addImage(sample); precondition(restored.clips.filter { $0.image == sample }.count == 1, "Image deduplication failed")
+    let withImage = History(file: url, monitor: false); precondition(withImage.clips.first?.image == sample, "Image persistence failed")
     restored.clear(); precondition(restored.clips.isEmpty, "Clear failed")
     try? FileManager.default.removeItem(at: url)
     UserDefaults.standard.removeObject(forKey: "limit")
-    print("PASS: deduplication, ordering, bounds, persistence, deletion, clear")
+    print("PASS: deduplication, ordering, bounds, persistence, deletion, clear, image deduplication and persistence")
 } else {
     let app = NSApplication.shared
     let delegate = AppDelegate(); app.delegate = delegate
