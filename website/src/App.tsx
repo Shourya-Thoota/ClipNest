@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import { CodeBlock } from "./components/CodeBlock";
-import { Icon } from "./components/Icon";
+import { BrandMark, Icon } from "./components/Icon";
 import { Simulator } from "./components/Simulator";
 
 const GITHUB_URL = "https://github.com/Shourya-Thoota/ClipNest";
@@ -41,6 +42,20 @@ const pasteboardMarkers = [
   "de.petermaurer.TransientPasteboardType",
 ];
 
+const navItems = [
+  { href: "#how-to-use", label: "How to Use" },
+  { href: "#install", label: "Install" },
+  { href: "#privacy", label: "Privacy" },
+  { href: "#status", label: "Status" },
+];
+
+const showcaseTabs = [
+  { href: "#capabilities", label: "Shelf", note: "Paste text and images" },
+  { href: "#how-to-use", label: "Shortcut", note: "Option + V from any app" },
+  { href: "#privacy", label: "Private", note: "No network features" },
+  { href: "#status", label: "Status", note: "Source only, early build" },
+];
+
 const SELFTEST_COMMAND =
   '"build/Clipboard Shelf.app/Contents/MacOS/Clipboard Shelf" --self-test';
 const BUILD_COMMANDS = './build.sh\nopen "build/Clipboard Shelf.app"';
@@ -48,115 +63,184 @@ const CLONE_COMMAND = "git clone https://github.com/Shourya-Thoota/ClipNest.git"
 const RESET_TCC_COMMAND = "tccutil reset Accessibility local.clipboardshelf.app";
 
 export function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const navToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const pill = navRef.current;
+    const closeOnOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && pill?.contains(event.target)) return;
+      setMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      navToggleRef.current?.focus({ preventScroll: true });
+    };
+    const desktop = window.matchMedia("(min-width: 54rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutside, true);
+    document.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    // Move focus into the menu so Tab walks the links, not past the header.
+    pill?.querySelector<HTMLAnchorElement>(".nav-link")?.focus({ preventScroll: true });
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutside, true);
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <div id="top" />
 
-      <header id="top" className="border-b border-line">
+      <header className="site-header">
         <nav
+          ref={navRef}
           aria-label="Primary"
-          className="page-shell flex flex-wrap items-center gap-x-6 gap-y-1 py-2"
+          className={`nav-pill ${menuOpen ? "is-open" : ""}`}
         >
-          <a
-            href="#top"
-            className="order-1 inline-flex min-h-11 items-center gap-2 whitespace-nowrap font-display text-[1.35rem] font-bold tracking-[-0.01em] text-ink no-underline"
-          >
-            <span aria-hidden="true" className="text-[1.15em] leading-none">
-              📋
-            </span>
-            ClipNest
+          <a href="#top" className="brand" onClick={closeMenu}>
+            <BrandMark className="brand-mark" />
+            <span>ClipNest</span>
           </a>
 
-          <ul className="order-3 flex w-full flex-wrap items-center gap-x-4 gap-y-0 sm:order-2 sm:ml-auto sm:w-auto sm:gap-x-7">
-            <li>
-              <a className="nav-link" href="#how-to-use">
-                How to Use
-              </a>
-            </li>
-            <li>
-              <a className="nav-link" href="#install">
-                Install
-              </a>
-            </li>
-            <li>
-              <a className="nav-link" href="#privacy">
-                Privacy
-              </a>
-            </li>
-            <li>
-              <a className="nav-link" href="#status">
-                Status
-              </a>
-            </li>
+          <ul id="primary-nav" className="nav-links">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a className="nav-link" href={item.href} onClick={closeMenu}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
 
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="order-2 ml-auto inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-sm border border-ink px-3.5 text-[0.95rem] font-bold text-ink no-underline transition-colors hover:bg-ink hover:text-ink-inverse sm:order-3 sm:ml-0"
-          >
-            View on GitHub
-            <span className="sr-only">(opens in a new tab)</span>
-            <Icon name="arrowUpRight" className="h-4 w-4" />
-          </a>
+          <div className="nav-actions">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-github"
+            >
+              <span className="nav-github-long">View on </span>GitHub
+              <span className="sr-only">: Shourya-Thoota/ClipNest (opens in a new tab)</span>
+              <Icon name="arrowUpRight" className="h-4 w-4" />
+            </a>
+            <button
+              ref={navToggleRef}
+              type="button"
+              className="nav-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="primary-nav"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <span className="nav-toggle-bars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
         </nav>
       </header>
 
       <main id="main" tabIndex={-1} className="skip-target">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="page-shell hero-grid">
-            <div className="hero-copy">
-              <h1 id="hero-title" className="hero-title">
-                Your clipboard deserves <span className="headline-mark">a little memory.</span>
-              </h1>
+          <div className="page-shell hero-inner">
+            <a className="hero-eyebrow" href="#demo">
+              <span className="eyebrow-tag">Live demo</span>
+              <span>Try the shelf</span>
+              <Icon name="arrowDown" className="h-4 w-4" />
+            </a>
+
+            <h1 id="hero-title" className="hero-title">
+              <span className="hero-line">Your clipboard deserves</span>{" "}
+              <span className="hero-line hero-title-muted">a little memory.</span>
+            </h1>
+
+            <div className="hero-row">
+              <div className="hero-actions-block">
+                <div className="hero-actions">
+                  <a
+                    className="btn btn-primary btn-lg"
+                    href={GITHUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View ClipNest on GitHub
+                    <span className="sr-only">(opens in a new tab)</span>
+                    <Icon name="arrowUpRight" className="h-5 w-5" />
+                  </a>
+                  <a className="btn btn-secondary btn-lg" href="#install">
+                    Build from source
+                    <Icon name="arrowDown" className="h-5 w-5" />
+                  </a>
+                </div>
+                <p className="hero-status">
+                  Early native Swift/AppKit &amp; SwiftUI app · Built as Clipboard Shelf.app · Built
+                  on macOS 27.2 · MIT License.
+                </p>
+              </div>
+
               <p className="hero-sub">
                 Copy something. Copy something else. Find both again. A tiny, local macOS menu-bar
                 clipboard history for text and images—built in Swift, with zero network features.
               </p>
-              <div className="hero-actions">
-                <a
-                  className="btn btn-primary btn-lg"
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View ClipNest on GitHub
-                  <span className="sr-only">(opens in a new tab)</span>
-                  <Icon name="arrowUpRight" className="h-5 w-5" />
-                </a>
-                <a className="btn btn-secondary btn-lg" href="#install">
-                  Build from source
-                  <Icon name="arrowDown" className="h-5 w-5" />
-                </a>
-              </div>
-              <p className="hero-status">
-                Early native Swift/AppKit &amp; SwiftUI app · Built as Clipboard Shelf.app · Built on
-                macOS 27.2 · MIT License.
-              </p>
             </div>
+          </div>
 
-            <div className="hero-demo">
-              <div className="sim-head">
-                <h2 className="sim-title">Try the shelf</h2>
-                <span className="sim-head-note">Interactive demo</span>
+          <div id="demo" className="page-shell hero-showcase">
+            <nav className="showcase-tabs" aria-label="Section shortcuts">
+              {showcaseTabs.map((tab) => (
+                <a key={tab.href} href={tab.href} className="showcase-tab">
+                  <span className="showcase-tab-label">{tab.label}</span>
+                  <span className="showcase-tab-note">{tab.note}</span>
+                </a>
+              ))}
+              <a className="showcase-cta" href="#install">
+                Build it
+                <Icon name="arrowDown" className="h-4 w-4" />
+              </a>
+            </nav>
+
+            <h2 className="sr-only">ClipNest shelf simulator</h2>
+            <div className="showcase-frame">
+              <div className="showcase-bar">
+                <div className="showcase-bar-brand">
+                  <BrandMark className="brand-mark brand-mark-sm" />
+                  <span className="showcase-bar-title">Clipboard Shelf</span>
+                  <span className="showcase-demo-pill">Demo</span>
+                </div>
+                <p className="showcase-bar-hint">Interactive simulator · Option + V</p>
               </div>
-              <Simulator />
-              <p className="demo-caption">
-                Sample clips only. The demo never reads your real clipboard; its copy buttons write
-                to it.
-              </p>
+              <div className="hero-demo">
+                <Simulator />
+              </div>
             </div>
+            <p className="demo-caption">
+              Sample clips only. The demo never reads your real clipboard; its copy buttons write to
+              it.
+            </p>
           </div>
         </section>
 
         <section id="capabilities" className="section" aria-labelledby="capabilities-title">
-          <div className="page-shell cap-grid">
-            <div className="cap-intro">
+          <div className="page-shell">
+            <div className="split-head">
               <h2 id="capabilities-title" className="section-title">
-                It remembers the last thing, and the thing before that.
+                It remembers the last thing, and{" "}
+                <span className="serif-accent">the thing before that.</span>
               </h2>
               <p className="section-lead">
                 ClipNest lives in your menu bar and keeps a searchable shelf of recent text and
@@ -180,9 +264,11 @@ export function App() {
             </ol>
 
             <div className="local-band on-dark">
-              <div>
+              <div className="local-band-copy">
                 <p className="local-kicker">05 · Local</p>
-                <h3 className="local-title">100% Local</h3>
+                <h3 className="local-title">
+                  100% <span className="serif-accent">Local</span>
+                </h3>
                 <p className="local-text">
                   ClipNest has no network feature. No account, no sync, no upload. Text and images
                   stay on your Mac, in an unencrypted history file you can inspect and delete.
@@ -196,7 +282,11 @@ export function App() {
           </div>
         </section>
 
-        <section id="how-to-use" className="section section--tight" aria-labelledby="how-title">
+        <section
+          id="how-to-use"
+          className="section section--tight"
+          aria-labelledby="how-title"
+        >
           <div className="page-shell">
             <div className="split-head">
               <h2 id="how-title" className="section-title">
@@ -209,50 +299,52 @@ export function App() {
             </div>
 
             <div className="how-layout">
-              <table className="how-table">
-                <caption className="sr-only">ClipNest actions and how to do them</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">You want to…</th>
-                    <th scope="col">Do this</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Open your history</th>
-                    <td>
-                      Press <kbd className="kbd">Option</kbd> + <kbd className="kbd">V</kbd>, or click
-                      📋 in the menu bar.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Paste an item</th>
-                    <td>Focus your destination field, open ClipNest, then click the item.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Copy without pasting</th>
-                    <td>
-                      Click the overlapping-squares button beside the item, then use{" "}
-                      <kbd className="kbd">Command</kbd> + <kbd className="kbd">V</kbd>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Find something</th>
-                    <td>
-                      Type in the search box. Search <code className="inline-code">Image</code> to
-                      show image clips.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Remove an item</th>
-                    <td>Click its trash button.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Change limit / clear</th>
-                    <td>Open the gear menu.</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div className="table-card">
+                <table className="how-table">
+                  <caption className="sr-only">ClipNest actions and how to do them</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">You want to…</th>
+                      <th scope="col">Do this</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Open your history</th>
+                      <td>
+                        Press <kbd className="kbd">Option</kbd> + <kbd className="kbd">V</kbd>, or
+                        click 📋 in the menu bar.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Paste an item</th>
+                      <td>Focus your destination field, open ClipNest, then click the item.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Copy without pasting</th>
+                      <td>
+                        Click the overlapping-squares button beside the item, then use{" "}
+                        <kbd className="kbd">Command</kbd> + <kbd className="kbd">V</kbd>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Find something</th>
+                      <td>
+                        Type in the search box. Search <code className="inline-code">Image</code> to
+                        show image clips.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Remove an item</th>
+                      <td>Click its trash button.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Change limit / clear</th>
+                      <td>Open the gear menu.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
               <div className="callout">
                 <Icon name="info" className="h-5 w-5" />
@@ -266,11 +358,15 @@ export function App() {
           </div>
         </section>
 
-        <section id="install" className="section section--roomy" aria-labelledby="install-title">
+        <section
+          id="install"
+          className="section section--roomy"
+          aria-labelledby="install-title"
+        >
           <div className="page-shell">
             <div className="split-head">
               <h2 id="install-title" className="section-title">
-                Build it in Terminal, four steps.
+                Build it in Terminal, <span className="serif-accent">four steps.</span>
               </h2>
               <p className="section-lead">
                 There is no prebuilt download yet. The repository builds a local app bundle on your
@@ -306,9 +402,9 @@ export function App() {
                     <h3 className="step-title">Point Terminal at the folder.</h3>
                     <p className="step-text">
                       Open Terminal. Type{" "}
-                      <code className="inline-code inline-code-pre">{"cd "}</code> (with the trailing
-                      space), drag the unzipped project folder into the Terminal window, then press
-                      Return.
+                      <code className="inline-code inline-code-pre">{"cd "}</code> (with the
+                      trailing space), drag the unzipped project folder into the Terminal window,
+                      then press Return.
                     </p>
                   </div>
                 </li>
@@ -345,7 +441,7 @@ export function App() {
                 </li>
               </ol>
 
-              <aside className="notes-panel" aria-labelledby="notes-title">
+              <div className="notes-panel" role="region" aria-labelledby="notes-title">
                 <h3 id="notes-title" className="notes-title">
                   Before and after the build
                 </h3>
@@ -374,7 +470,7 @@ export function App() {
                     <dd>Built on macOS 27.2. Other versions are unverified.</dd>
                   </div>
                 </dl>
-              </aside>
+              </div>
             </div>
           </div>
         </section>
@@ -383,7 +479,7 @@ export function App() {
           <div className="page-shell">
             <div className="split-head">
               <h2 id="privacy-title" className="section-title">
-                Local by design. Read the fine print.
+                Local by design. <span className="serif-accent">Read the fine print.</span>
               </h2>
               <p className="section-lead">
                 ClipNest keeps history on your Mac and has no network feature. It still asks macOS
@@ -403,8 +499,8 @@ export function App() {
                 <div className="privacy-content">
                   <p>
                     Auto-paste returns to the previous app and sends{" "}
-                    <kbd className="kbd">Command</kbd> + <kbd className="kbd">V</kbd>. macOS requires
-                    Accessibility permission for that. Copy-only works without it.
+                    <kbd className="kbd">Command</kbd> + <kbd className="kbd">V</kbd>. macOS
+                    requires Accessibility permission for that. Copy-only works without it.
                   </p>
                   <p>
                     When prompted, enable Clipboard Shelf in{" "}
@@ -419,9 +515,9 @@ export function App() {
                     <h4 className="mini-title">Permission looks on, but ClipNest keeps asking?</h4>
                     <p>
                       Quit the app, remove its old entry from the list, add the current{" "}
-                      <code className="inline-code">Clipboard Shelf.app</code> with +, and enable it.
-                      If the old entry persists, run the reset below, reopen ClipNest, and grant
-                      access again. Rebuilding the app can require repeating this step.
+                      <code className="inline-code">Clipboard Shelf.app</code> with +, and enable
+                      it. If the old entry persists, run the reset below, reopen ClipNest, and
+                      grant access again. Rebuilding the app can require repeating this step.
                     </p>
                     <CodeBlock
                       label="Terminal · Reset stale permission"
@@ -463,8 +559,8 @@ export function App() {
                   <div className="privacy-warning">
                     <Icon name="info" className="h-5 w-5" />
                     <p>
-                      Not every app marks sensitive content. Passwords and private text can still be
-                      saved. Delete anything you do not want retained.
+                      Not every app marks sensitive content. Passwords and private text can still
+                      be saved. Delete anything you do not want retained.
                     </p>
                   </div>
                 </div>
@@ -497,8 +593,8 @@ export function App() {
                     <div className="limit-row">
                       <dt>Polling</dt>
                       <dd>
-                        Every 0.5 seconds. Changes made while ClipNest is closed, or several changes
-                        within that interval, can be missed.
+                        Every 0.5 seconds. Changes made while ClipNest is closed, or several
+                        changes within that interval, can be missed.
                       </dd>
                     </div>
                     <div className="limit-row">
@@ -519,7 +615,7 @@ export function App() {
           <div className="page-shell">
             <div className="split-head">
               <h2 id="status-title" className="section-title">
-                An early build, tested in the open.
+                An early build, <span className="serif-accent">tested in the open.</span>
               </h2>
               <p className="section-lead">
                 ClipNest is an early native Swift/AppKit and SwiftUI app built on macOS 27.2. Other
@@ -551,8 +647,8 @@ export function App() {
                 <h3 className="selftest-title">Self-test</h3>
                 <p className="step-text">
                   Run this while ClipNest is closed. It checks deduplication, ordering, limits,
-                  persistence, deletion, clear, and image persistence with a temporary history file.
-                  It resets your saved history limit to its default.
+                  persistence, deletion, clear, and image persistence with a temporary history
+                  file. It resets your saved history limit to its default.
                 </p>
                 <CodeBlock label="Terminal · Self-test (app closed)" code={SELFTEST_COMMAND} />
                 <p className="selftest-pass">
@@ -574,16 +670,55 @@ export function App() {
             </div>
           </div>
         </section>
+
+        <section className="closing" aria-labelledby="closing-title">
+          <div className="page-shell closing-inner">
+            <h2 id="closing-title" className="closing-title">
+              Build it locally. <span className="closing-muted">Keep it yours.</span>
+            </h2>
+            <p className="closing-lead">
+              ClipNest is MIT-licensed, built in Swift, and stores history on your Mac. Clone the
+              repository and build Clipboard Shelf.app in Terminal.
+            </p>
+            <div className="closing-actions">
+              <a
+                className="btn btn-primary btn-lg"
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View ClipNest on GitHub
+                <span className="sr-only">(opens in a new tab)</span>
+                <Icon name="arrowUpRight" className="h-5 w-5" />
+              </a>
+              <a className="btn btn-secondary btn-lg" href="#install">
+                Build from source
+                <Icon name="arrowDown" className="h-5 w-5" />
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="site-footer">
         <div className="page-shell footer-row">
-          <p className="footer-credit">
-            © 2026 Vibhav Thoota · MIT License · ClipNest builds as Clipboard Shelf.app.
-          </p>
+          <div className="footer-about">
+            <a href="#top" className="footer-brand">
+              <BrandMark className="brand-mark brand-mark-sm" />
+              <span>ClipNest</span>
+            </a>
+            <p className="footer-credit">
+              © 2026 Vibhav Thoota · MIT License · ClipNest builds as Clipboard Shelf.app.
+            </p>
+          </div>
           <ul className="footer-links">
             <li>
-              <a className="footer-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              <a
+                className="footer-link"
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 GitHub: Shourya-Thoota/ClipNest
                 <span className="sr-only">(opens in a new tab)</span>
               </a>

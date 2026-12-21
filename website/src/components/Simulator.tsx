@@ -648,7 +648,7 @@ export function Simulator() {
           <button
             ref={openBtnRef}
             type="button"
-            className="btn btn-dark"
+            className="btn btn-primary"
             aria-expanded={open}
             aria-controls={open ? "clipnest-shelf" : undefined}
             aria-keyshortcuts="Alt+V"

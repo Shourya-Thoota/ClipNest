@@ -89,112 +89,125 @@ function drawShelf(): DemoImage {
   }
   const { canvas, ctx } = made;
 
-  const sand = token("--surface-2");
-  const cream = token("--surface");
+  const bg = token("--bg");
+  const panel = token("--surface-3");
   const ink = token("--ink");
-  const terracotta = token("--accent");
+  const dark = token("--ink-inverse");
+  const muted = token("--ink-muted");
+  const accent = token("--accent");
+  const accentStrong = token("--accent-strong");
+  const coral = token("--coral");
 
-  ctx.fillStyle = sand;
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Two shelves with a soft shadow line under each board.
-  ctx.fillStyle = ink;
-  ctx.globalAlpha = 0.16;
-  fillRoundRect(ctx, 46, 132, 392, 8, 4, ink);
-  fillRoundRect(ctx, 46, 244, 392, 8, 4, ink);
-  ctx.globalAlpha = 1;
+  // Soft planet glow behind the shelves.
+  ctx.save();
+  ctx.globalAlpha = 0.2;
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.arc(372, 92, 150, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Soft shadow lines under each shelf.
+  ctx.save();
+  ctx.globalAlpha = 0.45;
+  fillRoundRect(ctx, 46, 132, 392, 8, 4, bg);
+  fillRoundRect(ctx, 46, 244, 392, 8, 4, bg);
+  ctx.restore();
 
   // Top shelf items.
-  fillRoundRect(ctx, 82, 56, 88, 70, 9, terracotta);
-  fillRoundRect(ctx, 96, 72, 46, 6, 3, ink);
-  fillRoundRect(ctx, 96, 86, 58, 6, 3, ink);
-  fillRoundRect(ctx, 96, 100, 34, 6, 3, ink);
+  fillRoundRect(ctx, 82, 56, 88, 70, 9, coral);
+  fillRoundRect(ctx, 96, 72, 46, 6, 3, dark);
+  fillRoundRect(ctx, 96, 86, 58, 6, 3, dark);
+  fillRoundRect(ctx, 96, 100, 34, 6, 3, dark);
 
-  fillRoundRect(ctx, 190, 40, 68, 86, 9, cream);
-  strokeRoundRect(ctx, 190, 40, 68, 86, 9, ink, 4);
+  fillRoundRect(ctx, 190, 40, 68, 86, 9, panel);
+  strokeRoundRect(ctx, 190, 40, 68, 86, 9, accentStrong, 3);
   fillRoundRect(ctx, 205, 58, 38, 6, 3, ink);
-  fillRoundRect(ctx, 205, 74, 26, 6, 3, terracotta);
+  fillRoundRect(ctx, 205, 74, 26, 6, 3, accentStrong);
   fillRoundRect(ctx, 205, 90, 34, 6, 3, ink);
 
   fillRoundRect(ctx, 278, 68, 104, 58, 9, ink);
-  fillRoundRect(ctx, 294, 84, 58, 6, 3, sand);
-  fillRoundRect(ctx, 294, 98, 72, 6, 3, terracotta);
+  fillRoundRect(ctx, 294, 84, 58, 6, 3, bg);
+  fillRoundRect(ctx, 294, 98, 72, 6, 3, accent);
 
   // Lower shelf items.
-  fillRoundRect(ctx, 70, 172, 132, 66, 9, terracotta);
-  fillRoundRect(ctx, 86, 188, 74, 6, 3, ink);
-  fillRoundRect(ctx, 86, 202, 98, 6, 3, ink);
-  fillRoundRect(ctx, 86, 216, 52, 6, 3, ink);
+  fillRoundRect(ctx, 70, 172, 132, 66, 9, accent);
+  fillRoundRect(ctx, 86, 188, 74, 6, 3, dark);
+  fillRoundRect(ctx, 86, 202, 98, 6, 3, dark);
+  fillRoundRect(ctx, 86, 216, 52, 6, 3, dark);
 
-  fillRoundRect(ctx, 222, 162, 80, 76, 9, cream);
-  strokeRoundRect(ctx, 222, 162, 80, 76, 9, ink, 4);
-  fillRoundRect(ctx, 238, 180, 48, 6, 3, ink);
-  fillRoundRect(ctx, 238, 196, 34, 6, 3, ink);
-  fillRoundRect(ctx, 238, 212, 42, 6, 3, terracotta);
+  fillRoundRect(ctx, 222, 162, 80, 76, 9, ink);
+  fillRoundRect(ctx, 238, 180, 48, 6, 3, bg);
+  fillRoundRect(ctx, 238, 196, 34, 6, 3, bg);
+  fillRoundRect(ctx, 238, 212, 42, 6, 3, coral);
 
-  fillRoundRect(ctx, 322, 180, 78, 58, 9, ink);
-  fillRoundRect(ctx, 338, 196, 40, 6, 3, sand);
-  fillRoundRect(ctx, 338, 210, 46, 6, 3, terracotta);
+  fillRoundRect(ctx, 322, 180, 78, 58, 9, panel);
+  strokeRoundRect(ctx, 322, 180, 78, 58, 9, muted, 2);
+  fillRoundRect(ctx, 338, 196, 40, 6, 3, ink);
+  fillRoundRect(ctx, 338, 210, 46, 6, 3, coral);
 
   // Shelf boards sit in front of the items' bases.
-  fillRoundRect(ctx, 46, 124, 392, 10, 5, ink);
-  fillRoundRect(ctx, 46, 236, 392, 10, 5, ink);
+  fillRoundRect(ctx, 46, 124, 392, 10, 5, muted);
+  fillRoundRect(ctx, 46, 236, 392, 10, 5, muted);
 
   return finish(canvas, alt);
 }
 
 function drawPalette(): DemoImage {
-  const alt = "Four-color palette card: terracotta, charcoal, cream, and sand";
+  const alt = "Four-color palette card: coral, aurora blue, ice, and night navy";
   const made = makeContext();
   if (!made) {
     return { dataUrl: "", alt };
   }
   const { canvas, ctx } = made;
 
-  const cream = token("--surface");
   const bg = token("--bg");
   const ink = token("--ink");
   const muted = token("--ink-muted");
-  const terracotta = token("--accent");
-  const sand = token("--surface-2");
+  const accent = token("--accent");
+  const coral = token("--coral");
+  const night = token("--surface-3");
   const serif = token("--type-display");
   const mono = token("--type-mono");
   const sans = token("--type-body");
 
-  ctx.fillStyle = cream;
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  strokeRoundRect(ctx, 14, 14, 452, 292, 14, ink, 4);
+  strokeRoundRect(ctx, 14, 14, 452, 292, 16, accent, 3);
 
   ctx.fillStyle = ink;
-  ctx.font = `700 34px ${serif}`;
+  ctx.font = `italic 400 44px ${serif}`;
   ctx.textBaseline = "alphabetic";
-  ctx.fillText("Palette", 44, 70);
+  ctx.fillText("Palette", 44, 76);
 
   ctx.fillStyle = muted;
-  ctx.font = `400 20px ${sans}`;
-  ctx.fillText("ClipNest samples", 44, 98);
+  ctx.font = `400 19px ${sans}`;
+  ctx.fillText("ClipNest samples", 44, 102);
 
   const swatches = [
-    { color: terracotta, hex: token("--terracotta"), outline: false },
-    { color: ink, hex: token("--charcoal"), outline: false },
-    { color: bg, hex: token("--bg"), outline: true },
-    { color: sand, hex: token("--surface-2"), outline: true },
+    { color: coral, hex: token("--coral"), outline: false },
+    { color: accent, hex: token("--accent"), outline: false },
+    { color: ink, hex: token("--ink"), outline: false },
+    { color: night, hex: token("--surface-3"), outline: true },
   ];
 
   swatches.forEach((swatch, index) => {
     const x = 44 + index * 105;
-    fillRoundRect(ctx, x, 126, 78, 104, 9, swatch.color);
+    fillRoundRect(ctx, x, 128, 78, 100, 12, swatch.color);
     if (swatch.outline) {
-      strokeRoundRect(ctx, x, 126, 78, 104, 9, ink, 3);
+      strokeRoundRect(ctx, x, 128, 78, 100, 12, muted, 2);
     }
     ctx.fillStyle = ink;
-    ctx.font = `600 15px ${mono}`;
-    ctx.fillText(swatch.hex.toUpperCase(), x, 258);
+    ctx.font = `600 14px ${mono}`;
+    ctx.fillText(swatch.hex.toUpperCase(), x, 256);
   });
 
   ctx.fillStyle = muted;
   ctx.font = `400 16px ${sans}`;
-  ctx.fillText("terracotta · charcoal · cream · sand", 44, 288);
+  ctx.fillText("coral · aurora · ice · night", 44, 288);
 
   return finish(canvas, alt);
 }
