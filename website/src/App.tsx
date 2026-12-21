@@ -579,7 +579,7 @@ export function App() {
       <footer className="border-t border-line">
         <div className="page-shell footer-row">
           <p className="footer-credit">
-            © 2026 Vibhav Thoota / Pansophy LLC · ClipNest builds as Clipboard Shelf.app.
+            © 2026 Vibhav Thoota · MIT License · ClipNest builds as Clipboard Shelf.app.
           </p>
           <ul className="footer-links">
             <li>
