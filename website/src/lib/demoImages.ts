@@ -1,6 +1,5 @@
 export type DemoImage = {
   dataUrl: string;
-  blob: Blob | null;
   alt: string;
 };
 
@@ -79,27 +78,14 @@ function strokeRoundRect(
 }
 
 function finish(canvas: HTMLCanvasElement, alt: string): DemoImage {
-  const dataUrl = canvas.toDataURL("image/png");
-  let blob: Blob | null = null;
-  try {
-    const base64 = dataUrl.split(",")[1] ?? "";
-    const binary = atob(base64);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i += 1) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-    blob = new Blob([bytes], { type: "image/png" });
-  } catch {
-    blob = null;
-  }
-  return { dataUrl, blob, alt };
+  return { dataUrl: canvas.toDataURL("image/png"), alt };
 }
 
 function drawShelf(): DemoImage {
   const alt = "Illustration of clipboard cards resting on two shelves";
   const made = makeContext();
   if (!made) {
-    return { dataUrl: "", blob: null, alt };
+    return { dataUrl: "", alt };
   }
   const { canvas, ctx } = made;
 
@@ -161,7 +147,7 @@ function drawPalette(): DemoImage {
   const alt = "Four-color palette card: terracotta, charcoal, cream, and sand";
   const made = makeContext();
   if (!made) {
-    return { dataUrl: "", blob: null, alt };
+    return { dataUrl: "", alt };
   }
   const { canvas, ctx } = made;
 

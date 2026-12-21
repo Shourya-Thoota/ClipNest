@@ -5,12 +5,11 @@ import { Icon } from "./Icon";
 type CodeBlockProps = {
   label: string;
   code: string;
-  className?: string;
 };
 
 type CopyState = "idle" | "ok" | "error";
 
-export function CodeBlock({ label, code, className = "" }: CodeBlockProps) {
+export function CodeBlock({ label, code }: CodeBlockProps) {
   const [state, setState] = useState<CopyState>("idle");
   const timerRef = useRef<number | null>(null);
 
@@ -33,7 +32,7 @@ export function CodeBlock({ label, code, className = "" }: CodeBlockProps) {
   };
 
   return (
-    <div className={`code-block on-dark ${className}`}>
+    <div className="code-block on-dark">
       <div className="code-block-head">
         <span className="code-block-label">{label}</span>
         <button

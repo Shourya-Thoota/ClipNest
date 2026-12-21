@@ -76,6 +76,6 @@ See [DIRECTION.md](DIRECTION.md) for the design direction, token rationale, cont
 ## Simulator notes
 
 - Open the shelf with the `📋` menu-bar icon, the **Open ClipNest** button, or `Option + V` (also `Alt + V` on non-Mac keyboards).
-- `Escape`, clicking outside, or tabbing out closes the shelf and returns focus without scrolling the page.
+- `Escape` closes the shelf from anywhere while it is open (it cancels a clear confirmation first) and returns focus to the control that opened it, without scrolling the page. Clicking outside closes it without stealing focus; tabbing past the last control closes it and continues to the next page element.
 - Copy actions use the async Clipboard API. If the browser blocks it, the UI shows an inline message and keeps focus in place; text copies fall back to `execCommand("copy")` where available. For images, the demo copies a PNG `ClipboardItem` when the browser supports it.
 - The simulator never reads your real clipboard history; copy buttons write to your real clipboard, like any copy button on a web page.

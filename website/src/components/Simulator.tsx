@@ -3,6 +3,7 @@ import type {
   ClipboardEvent as ReactClipboardEvent,
   FocusEvent as ReactFocusEvent,
   KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
 } from "react";
 import { Icon } from "./Icon";
 import { copyImageDataUrl, copyText } from "../lib/clipboard";
@@ -23,7 +24,6 @@ type Notice = { tone: "ok" | "error"; text: string };
 type View = "shelf" | "settings";
 type PendingFocus =
   | { kind: "trash"; id: string | null }
-  | { kind: "search" }
   | { kind: "clear" }
   | { kind: "reset" }
   | null;
@@ -163,7 +163,6 @@ export function Simulator() {
   const openBtnRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const destinationRef = useRef<HTMLDivElement>(null);
-  const gearRef = useRef<HTMLButtonElement>(null);
   const clearTriggerRef = useRef<HTMLButtonElement>(null);
   const resetRef = useRef<HTMLButtonElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -318,8 +317,6 @@ export function Simulator() {
     if (pendingFocus.kind === "trash") {
       if (pendingFocus.id) trashRefs.current.get(pendingFocus.id)?.focus();
       else searchRef.current?.focus({ preventScroll: true });
-    } else if (pendingFocus.kind === "search") {
-      searchRef.current?.focus({ preventScroll: true });
     } else if (pendingFocus.kind === "clear") {
       clearTriggerRef.current?.focus({ preventScroll: true });
     } else if (pendingFocus.kind === "reset") {
@@ -352,15 +349,13 @@ export function Simulator() {
     closeShelf("leave");
   };
 
-  const handlePopoverKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Escape") return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (confirmClear) {
-      cancelClear();
-      return;
-    }
-    closeShelf("dismiss");
+  const handlePopoverMouseDown = (event: ReactMouseEvent<HTMLDivElement>) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    if (target.closest('button, input, textarea, select, a[href], [contenteditable="true"]')) return;
+    // A press on non-interactive content (title, notes, confirm text) would otherwise
+    // drop focus to <main>; keep it on the dialog so Tab and Escape stay in the shelf.
+    popoverRef.current?.focus({ preventScroll: true });
   };
 
   const handleLimit = (next: number) => {
@@ -404,6 +399,20 @@ export function Simulator() {
     setActionAnnounce("Clear cancelled. History kept.");
     setPendingFocus({ kind: "clear" });
   };
+
+  // Escape closes the shelf from anywhere while it is open, even when focus sits on
+  // non-interactive content. It cancels the clear confirmation first.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      if (confirmClear) cancelClear();
+      else closeShelf("dismiss");
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, confirmClear, cancelClear, closeShelf]);
 
   const confirmClearHistory = () => {
     setClips([]);
@@ -668,8 +677,9 @@ export function Simulator() {
             ref={popoverRef}
             role="dialog"
             aria-labelledby="shelf-title"
+            tabIndex={-1}
             className="shelf-pop"
-            onKeyDown={handlePopoverKeyDown}
+            onMouseDown={handlePopoverMouseDown}
             onBlur={handlePopoverBlur}
           >
             <div className="shelf-head">
@@ -681,7 +691,6 @@ export function Simulator() {
               </h3>
               <span className="shelf-demo-tag">Demo</span>
               <button
-                ref={gearRef}
                 type="button"
                 className={`icon-btn shelf-gear ${view === "settings" ? "is-active" : ""}`}
                 aria-label={view === "settings" ? "Close settings" : "Open settings"}
