@@ -6,135 +6,133 @@
 
 **Product vocabulary.** Menu-bar icon `📋`, `Option + V`, `Clipboard Shelf.app`, Accessibility permission (`tccutil reset Accessibility local.clipboardshelf.app`), `~/Library/Application Support/Clipboard Shelf/history.json`, concealed and transient pasteboard markers, `--self-test`, Login Items, copy-only vs. auto-paste.
 
-**Direction: editorial utility.** Warm cream paper, charcoal ink, terracotta accent. The page reads like a well-set field manual for a small desktop tool: large serif section titles with short leads, uneven two-column splits that follow the weight of each section, a ledger for capabilities, a numbered sequence for the install, a dossier for privacy, and a test card for status. Nothing is placed in equal-height filler cards; spacing scales with each section's information weight.
+**Direction: deep-space showcase.** On 21 December 2026 the first warm editorial direction was replaced at the user's request. The new direction takes visual cues from [vibhavgpt.com](https://vibhavgpt.com): a night-sky navy ground, a floating glass pill navigation bar, an aurora-lit planet horizon behind the hero showcase, very large light sans-serif headlines with a muted gradient line, italic Instrument Serif accents inside section headings, glass tab strips, dark rounded showcase frames, white pill buttons, and a soft coral accent button. No VibhavGPT brand assets, copy, or claims were copied; the layout, artwork, sample clips, and text are ClipNest's own.
 
-**Logo-Swap Test (distinguishing decision).** The hero is anchored by a live, functional **ClipNest `Option + V` simulator**, not an illustration. Visitors can open a realistic clipboard-shelf popover from the `📋` menu bar, `Option + V`, or the **Open ClipNest** button; search sample clips (typing `Image` filters the two image clips); paste text or images into a live destination field; use copy-only; delete clips; change history limits; clear history with confirmation; and reset the demo. This is the one element that could not be lifted onto another product's page.
+**Logo-Swap Test (distinguishing decision).** The hero is anchored by a live, functional **ClipNest `Option + V` simulator**, presented inside a dark showcase frame beneath the horizon glow. Visitors can open a clipboard-shelf popover from the `📋` menu bar, `Option + V`, or the **Open ClipNest** button; search sample clips (typing `Image` filters the two image clips); paste text or images into a live destination field; use copy-only; delete clips; change history limits; clear history with confirmation; and reset the demo.
 
-**Borrowed structures (adapted, not pasted).**
-- Navigation `N`: wordmark left, four section anchors plus a direct GitHub link.
-- Hero `H` split diptych: copy on the left, working simulator on the right at ≥68rem; stacked on smaller screens.
-- Capabilities: numbered ledger lines `01–04`, closed by a dark `05 · LOCAL` "100% Local" band in the accent's complementary contrast.
-- Install `F4`: four numbered steps with terminal blocks, followed by a "Before and after the build" notes panel.
-- Privacy: three-block dossier panel with a details disclosure for skipped pasteboard markers and an inline warning for sensitive data.
-- Status: facts list beside a self-test card with the command, expected output, and repository verification notes.
-- Footer `Ft2`: single-rule row with credit line and two links.
+**Page rhythm.**
+- `N5`-style floating glass pill: brand mark left, four section anchors, coral GitHub pill, and a collapsed menu below 54rem.
+- Hero: glass eyebrow pill, two-line display headline, white primary + glass secondary buttons with the honest status line below, subheadline on the right, then a glass highlight strip (four section shortcuts + Build it) above the showcase frame.
+- Capabilities: four glass cards in an asymmetric two-column grid, closed by a wide aurora-lit **100% Local** band with a serif italic accent.
+- How to use: glass table card beside a sticky blue-tinted callout.
+- Install: four numbered steps in a glass panel beside a sticky notes card with an italic serif title.
+- Privacy: three-row glass dossier panel with inline note, disclosure for skipped pasteboard markers, coral warning, and limit rows.
+- Status: glass fact tiles beside a self-test card, closed by a centered closing call to action (`Build it locally. Keep it yours.`).
+- Footer: brand mark and credit line, GitHub and MIT License links.
 
-**Rejected on purpose.** Fake metrics, logos, testimonials, or a `.dmg` download; gradient washes, glass panels, icon walls, and hover-scale effects; equal-height feature grids; a dark-mode toggle, newsletter form, analytics, or any backend. The simulator uses the product's real vocabulary (`Clipboard Shelf`, `DEMO` tag, `6 / 100` counter) instead of a stylized fake UI.
+**Rejected on purpose.** Fake metrics, logos, testimonials, or a `.dmg` download; copied VibhavGPT screenshots or orbs; light-mode toggle, newsletter form, analytics, or any backend. The simulator uses the product's real vocabulary (`Clipboard Shelf`, `DEMO` tag, `6 / 100` counter) instead of a stylized fake UI.
 
 ## 2. Tokens
 
-All tokens are defined in `src/index.css` (`:root`, mapped for Tailwind through `@theme inline`). Components use utilities or `var(--token)`; `src/**/*.tsx` and `src/**/*.ts` contain no hex, `rgb()`, `hsl()`, or italic declarations. Raw values live only in `src/index.css`, plus artwork in `public/favicon.svg`, the 1200×630 raster `public/og-image.png`, and `<meta name="theme-color">` in `index.html`.
+All tokens are defined in `src/index.css` (`:root`, mapped for Tailwind through `@theme inline`). Components use `var(--token)` or `color-mix()` with tokens. `src/**/*.tsx` and `src/**/*.ts` contain no hex, `rgb()`, `hsl()`, or italic font declarations. Raw values live only in `src/index.css`, plus artwork in `public/favicon.svg`, the 1200×630 raster `public/og-image.png`, `<meta name="theme-color">`, and the `<noscript>` inline fallback in `index.html`.
 
 ### Colour roles
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--bg` | `#F5F0E8` | Warm cream page paper (brand anchor) |
-| `--surface` | `#FCF9F4` | Panels, cards, shelf popover |
-| `--surface-2` | `#ECE5D8` | Fact tiles, field chips, shelf inset |
-| `--surface-3` | `#E3DACB` | Deeper inset (thumbnails, pressed states) |
-| `--stage` | `#E7DFD1` | Simulator desktop stage behind the popover |
-| `--ink` | `#2D2D2D` | Body and heading text (brand anchor) |
-| `--ink-muted` | `#5E574C` | Secondary copy, metadata, captions |
-| `--ink-inverse` | `#F5F0E8` | Cream text on charcoal |
-| `--ink-inverse-muted` | `#CFC7BA` | Muted text on charcoal |
-| `--ink-raised` | `#3A3835` | Raised dark surfaces (code copy hover) |
-| `--accent` | `#E8865A` | Terracotta: primary button fill, markers, focus on dark |
-| `--accent-hover` | `#DD7D51` | Terracotta hover |
-| `--accent-soft` | `#F7DDCC` | Soft accent wash |
-| `--accent-strong` | `#A8431B` | Terracotta darkened for link and label text on light surfaces |
-| `--accent-strong-hover` | `#8C3512` | Link hover |
-| `--border` | `#D8CFC0` | Hairline dividers (decorative) |
-| `--border-strong` | `#837767` | Borders of interactive controls and inputs |
-| `--border-inverse` | `#5B554C` | Dividers on charcoal |
-| `--focus` | `#8F3A12` | 3px focus ring on light surfaces |
-| `--focus-inverse` | `#E8865A` | Focus ring on charcoal |
-| `--success` | `#2E6347` | Success text on light surfaces |
-| `--ok-on-dark` | `#A8D5B5` | Success text on charcoal |
-| `--danger` | `#A3301F` | Destructive button fill and error text |
-| `--danger-hover` | `#7F2416` | Destructive hover |
-| `--danger-on-dark` | `#FFB8A3` | Error text on charcoal |
+| `--bg` | `#050b16` | Deep night-sky page ground |
+| `--surface` | `#0b1528` | Panels, cards, showcase frame, popover lower tone |
+| `--surface-2` | `#0f1c33` | Raised panels, chips, popover upper tone, mobile menu |
+| `--surface-3` | `#152744` | Deep inset (thumbnail ground, sample art) |
+| `--stage` | `#081224` | Simulator desktop stage |
+| `--glass` | `rgba(10,20,38,.55)` | Pill nav, eyebrow, ghost buttons |
+| `--ink` | `#f1f5fc` | Headings, primary text, light pill fill |
+| `--ink-soft` | `#cbd6e6` | Body copy, secondary labels, tab notes |
+| `--ink-muted` | `#9daac0` | Leads, status lines, metadata, placeholders |
+| `--ink-inverse` | `#06101f` | Dark text on light pills and tiles |
+| `--accent` | `#61a6f6` | Aurora blue: focus glow, tints, links on dark art |
+| `--accent-strong` | `#8cc4ff` | Light-blue emphasis text, links, focus ring |
+| `--accent-strong-hover` | `#b6d9ff` | Link hover |
+| `--accent-deep` | `#2f6fca` | Brand-mark gradient end, orb depth |
+| `--coral` | `#f0a58f` | Soft coral: GitHub pill, warning icon, sample art |
+| `--coral-hover` | `#f6b9a6` | Coral pill hover |
+| `--coral-ink` | `#22110b` | Text on coral |
+| `--orbit-bright` / `--orbit-mid` / `--orbit-deep` / `--orbit-edge` | `#2a70d8` / `#194795` / `#0c2958` / `#071830` | Planet horizon gradient stops |
+| `--line` | `rgba(255,255,255,.1)` | Decorative hairline borders, dividers |
+| `--line-strong` | `#66799a` | Control, input, chip, and popover boundaries |
+| `--line-inverse` | `rgba(255,255,255,.14)` | Code block and divider edges |
+| `--focus` | `#8cc4ff` | 3px keyboard focus ring on all dark surfaces |
+| `--success` | `#7ee2b0` | Success text on dark |
+| `--danger` | `#b83a2b` | Destructive button fill |
+| `--danger-hover` | `#9f2f22` | Destructive hover |
+| `--danger-on-dark` | `#ffb3a3` | Error text, destructive outline text on dark |
 
-### Contrast matrix (computed from the values above)
+### Type
 
-Normal text requires ≥ 4.5:1; large text (≥ 24px, or ≥ 18.66px bold) and essential non-text UI (focus rings, control borders) require ≥ 3:1.
+Self-hosted in `public/fonts/` from Google Fonts (SIL Open Font License), Latin subsets only; no runtime network requests. The upstream OFL texts ship beside the files as `public/fonts/OFL-Instrument-Sans.txt` and `public/fonts/OFL-Instrument-Serif.txt`.
+- **Instrument Sans** (variable 400–700): body, navigation, buttons, large display headings.
+- **Instrument Serif** italic: accent phrases inside section headings, notes title, sample art.
+- **Mono stack**: `"SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace` for commands, keys, counters, and labels.
+- Hero headline: `clamp(2.75rem, 1.25rem + 4.9vw, 5.4rem)`, weight 500, `line-height: 1.02`, `letter-spacing: -0.04em`. Section titles: `clamp(2.15rem, 1.3rem + 2.65vw, 3.5rem)`, weight 500. Italic serif accents use Instrument Serif italic at weight 400.
 
-| Pair | Where used | Ratio | Requirement |
-| --- | --- | --- | --- |
-| ink on bg | body copy, headings, nav links | 12.14 | 4.5 ✓ |
-| ink on surface | panels, cards | 13.11 | 4.5 ✓ |
-| ink on surface-2 | fact tiles, chips | 11.00 | 4.5 ✓ |
-| ink on accent | primary button label ("View ClipNest on GitHub") | 5.24 | 4.5 ✓ |
-| ink on accent-hover | primary button hover | 4.67 | 4.5 ✓ |
-| ink on accent-soft | highlight chips | 10.60 | 4.5 ✓ |
-| ink-muted on bg | status line, captions | 6.29 | 4.5 ✓ |
-| ink-muted on surface | card meta, shelf timestamps | 6.79 | 4.5 ✓ |
-| ink-muted on surface-2 | inset meta | 5.70 | 4.5 ✓ |
-| ink-muted on stage | simulator help/status text | 5.39 | 4.5 ✓ |
-| accent-strong on bg | links, privacy numbers, local kicker | 5.31 | 4.5 ✓ |
-| accent-strong on surface | links inside panels | 5.74 | 4.5 ✓ |
-| cream on ink | dark buttons, self-test card text, code | 12.14 | 4.5 ✓ |
-| cream on accent-strong | dark-surface accent button hover | 5.31 | 4.5 ✓ |
-| cream on danger | "Clear history" confirm button | 6.17 | 4.5 ✓ |
-| ink-inverse-muted on ink | muted copy on dark panels | 8.22 | 4.5 ✓ |
-| accent on ink | "100% Local" kicker, dark-surface links/markers | 5.24 | 4.5 ✓ |
-| ok-on-dark on ink | copy-success message in the popover footer | 8.43 | 4.5 ✓ |
-| danger-on-dark on ink | copy-error message in the popover footer | 8.29 | 4.5 ✓ |
-| success on surface-2 | code feedback (on dark uses `ok-on-dark`) | 5.60 | 4.5 ✓ |
-| danger on surface-2 | error text on light | 5.59 | 4.5 ✓ |
-| focus on bg / surface | keyboard focus ring | 6.65 / 7.19 | 3.0 ✓ |
-| focus-inverse on ink | keyboard focus ring on dark | 5.24 | 3.0 ✓ |
-| border-strong on surface / bg / stage | input, button, and chip boundaries | 4.17 / 3.86 / 3.31 | 3.0 ✓ |
-
-Restricted use: `--accent` on `--surface` is 2.50:1, so terracotta is never used for text on light surfaces (text uses `--accent-strong`, 5.74:1). `--border` hairline dividers are decorative and are not used as the only boundary of a control.
-
-### Type, space, shape, motion, layering
+### Space, shape, motion, layering
 
 | Group | Tokens |
 | --- | --- |
-| Type | Display `Georgia, "Iowan Old Style", "Times New Roman", Times, serif`; body `Calibri, Carlito, "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif`; mono `"SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace`. No web fonts, no italics. Hero headline `clamp(2.4rem, 1.3rem + 2.75vw, 3.9rem)`. |
-| Space & measure | `--space-3xs` 0.125rem → `--space-3xl` 6.5rem; `--page-max` 76rem; `--page-gutter` `clamp(1rem, 4vw, 3rem)`; `--measure` 62ch. |
-| Shape | Tiles 4px, controls 6px, cards 10px, popover 14px, pills 999px. |
-| Elevation | Popover only: `0 24px 48px -20px rgba(45,45,45,.42), 0 4px 12px rgba(45,45,45,.14)`. |
-| Motion | 120ms micro, 220ms short, 420ms long; named easing curves; shelf entrance uses opacity + 6px translate + 0.985 scale. All durations collapse to 0.01ms and the entrance animation is removed under `prefers-reduced-motion: reduce`, while scroll behavior becomes `auto`. |
-| Layering | Named z-index roles 1 → 500 (`--z-popover` 400); no arbitrary escalation. |
+| Layout | `--page-max` 76rem; `--page-gutter` `clamp(1rem, 4vw, 2.75rem)`. Component spacing uses local rem and `clamp()` scales inside `src/index.css`. |
+| Shape | Controls 12px, buttons 14px, cards/tiles 16–26px, showcase 28px, popover 20px, pills 999px. |
+| Elevation | Popover only: `0 32px 70px -24px rgba(0,0,0,.85), 0 12px 28px -12px rgba(0,0,0,.6), 0 0 60px -12px rgba(97,166,246,.28)`. Showcase frame: deep drop shadow plus low blue glow. |
+| Motion | 120ms micro, 220ms short; named easing curves; shelf entrance is opacity + 6px translate + 0.985 scale. All durations collapse to 0.01ms, the shelf entrance animation is removed, and scroll behavior becomes `auto` under `prefers-reduced-motion: reduce`. |
+| Layering | Named z-index roles: `--z-sticky-nav` 300, `--z-popover` 400, `--z-toast` 500; no arbitrary escalation. |
+
+### Contrast matrix (computed from the values above)
+
+Normal text requires ≥ 4.5:1; large text and essential UI boundaries require ≥ 3:1. Values are computed from the token hex values. For translucent glass, radial glows, and gradient panels, the worst-case composite is used (for example, the showcase glass strip over the brightest horizon stop `#2a70d8`, or the local band over its 30% accent glow).
+
+| Pair | Where used | Ratio | Requirement |
+| --- | --- | --- | --- |
+| ink on bg / surface / surface-2 / surface-3 / stage | headings, primary text | 18.02 / 16.67 / 15.56 / 13.66 / 17.11 | 4.5 ✓ |
+| ink-soft on bg / surface / surface-2 / stage | body copy, tab notes, labels | 13.42 / 12.41 / 11.59 / 12.74 | 4.5 ✓ |
+| ink-muted on bg / surface / surface-2 / surface-3 / stage | leads, captions, timestamps | 8.39 / 7.76 / 7.25 / 6.36 / 7.97 | 4.5 ✓ |
+| accent-strong on bg / surface / surface-2 / stage | links, numbering, labels | 10.75 / 9.94 / 9.28 / 10.21 | 4.5 ✓ |
+| ink-inverse on ink (`#f1f5fc`) | primary buttons, selected limit chip, brand tile | 17.43 | 4.5 ✓ |
+| coral-ink on coral | GitHub pill | 9.09 | 4.5 ✓ |
+| white on danger / danger-hover | confirm "Clear history" button | 5.71 / 7.23 | 4.5 ✓ |
+| hero subline and status (`ink-muted` on hero 16% accent wash over bg) | hero copy | 6.66 | 4.5 ✓ |
+| hero title gradient (lowest stop `ink-muted`) | headline line 2 | ≥ 8.39 | 4.5 ✓ |
+| showcase tab links (`ink-soft` on glass over brightest orbit stop) | section shortcut strip | 9.82 | 4.5 ✓ |
+| local band (`ink-soft` / `accent-strong` on 30% accent over surface) | 100% Local panel | 7.14 / 5.72 | 4.5 ✓ |
+| self-test card (`ink-muted` on 16% accent tint over surface) | expected PASS line | 5.97 | 4.5 ✓ |
+| input placeholder (`ink-muted` on `#070e1b` input fill) | shelf search, empty destination | 8.22 | 4.5 ✓ |
+| ok-on-dark on ok notice tint | copy success notice | 8.48 | 4.5 ✓ |
+| danger-on-dark on error notice tint | copy error notice | 8.89 | 4.5 ✓ |
+| privacy warning (`ink-soft` on 9% coral over surface) | sensitive-data warning | 10.72 | 4.5 ✓ |
+| line-strong on bg / surface / surface-2 / stage | input, button, chip, popover boundaries | 4.47 / 4.14 / 3.86 / 4.25 | 3.0 ✓ |
+| focus on bg / surface / stage | 3px focus ring | 10.75 / 9.94 / 10.21 | 3.0 ✓ |
 
 ## 3. Quality gate and acceptance record
 
-**Method.** Checked on 20 December 2026 against the production build (`npm run build`, served with `PORT=3000 npm run start` → `serve -s dist`) in a Chromium browser via the preview environment, driving the live page. `axe-core` was injected into the page and run with `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, and `best-practice` tags. Viewports: 320, 375, 414, 768, 1024, 1440 CSS px. Reduced motion was emulated with `prefers-reduced-motion: reduce`.
+**Method.** Checked on 21 December 2026 against the production build (`npm run build`, served with `serve -s dist` on port 3000) in the cloud Chromium browser, driving the live page. `axe-core` 4.10.3 was injected into the page and run with `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, and `best-practice` tags. Viewports: 320, 375, 414, 768, 1024, 1440 CSS px. Reduced motion was emulated with `prefers-reduced-motion: reduce`.
 
 | Gate | Check | Result |
 | --- | --- | --- |
-| Typecheck / build | `npx tsc --noEmit`, `npm run build` | Pass — both exit 0. Output: one JS bundle (~264 kB, ~81 kB gzip) and one CSS file. No type or build warnings. |
-| Production server | `serve -s dist` on port 3000; fresh page load | Pass — HTTP 200; **0 console errors, 0 console warnings, 0 page errors**. |
-| Required copy | Headline, subheadline, status line, nav labels, table actions, build commands, `tccutil reset Accessibility local.clipboardshelf.app`, `~/Library/Application Support/Clipboard Shelf/history.json`, self-test command | Pass — all exact strings present in rendered text / code blocks. Code-block DOM text is byte-identical to the commands; copy buttons write the exact commands. |
-| Meta & sharing | Title, description, canonical, `og:url`, full OG/Twitter tags, favicon, `og:image` | Pass — canonical and `og:url` = `https://clipnest.vibhavgpt.com`; `og:image` = `/og-image.png` (real 1200×630 PNG, 93 KB, rendered and inspected); `/favicon.svg` is a real SVG. |
-| Content honesty | Verified facts only; no invented proof or downloads | Pass — capabilities, limits (1 MB text / 10 MB PNG image), 0.5 s polling, file permissions, excluded pasteboard types, limits list, and verification notes come from repository `README.md` and `Sources/main.swift`. No `.dmg` or download links; no stats, testimonials, logos, or reviews. |
-| Simulator: open / close | `📋` menu-bar button, **Open ClipNest**, `Option + V` (`Alt + V`); `Escape`, outside click, tabbing out | Pass — each trigger opens and focuses the search box. `Escape` closes the shelf from anywhere while it is open and returns focus to the opener (or to the destination field when opened from it); in the clear confirmation, `Escape` cancels first, then closes. Outside click on uncovered page content closes it without stealing focus; scroll position stays 0 (no jump). Tabbing past the last shelf control closes the shelf and continues to the next page control. |
+| Typecheck / build | `npx tsc --noEmit`, `npm run build` | Pass — both exit 0. Output: one JS bundle (~267 kB, ~81 kB gzip), one CSS file (~59 kB, ~11 kB gzip), two self-hosted woff2 fonts with their OFL licence texts, `og-image.png` (381 KB, 1200×630), favicon. |
+| Fonts and assets | `/fonts/*.woff2`, `/fonts/OFL-*.txt`, `/og-image.png`, `/favicon.svg` | Pass — all HTTP 200 with correct types. Instrument Sans and Instrument Serif italic report `loaded`; hero renders in Instrument Sans and serif accents in Instrument Serif italic. |
+| Production server | `serve -s dist`; fresh loads; console capture | Pass — HTTP 200; **0 console errors, 0 console warnings, 0 page errors**. |
+| Required copy | Headline, subheadline, status line, nav labels, table rows, build commands, `tccutil reset Accessibility local.clipboardshelf.app`, `~/Library/Application Support/Clipboard Shelf/history.json`, self-test command, footer credit | Pass — all exact strings present in rendered text (the headline reads as one continuous string in `innerText`). Code-block DOM text is byte-identical to the commands; copy buttons write the exact commands. |
+| Footer and metadata | Credit, canonical, `og:url`, full OG/Twitter tags, favicon, `og:image`, theme colour | Pass — footer credit reads `© 2026 Vibhav Thoota · MIT License · ClipNest builds as Clipboard Shelf.app.`; that credit line is the only copyright statement on the site. Canonical and `og:url` = `https://clipnest.vibhavgpt.com`; `og:image` is the new dark 1200×630 PNG; `theme-color` = `#050b16`. |
+| Content honesty | Verified facts only; no invented proof or downloads | Pass — capabilities, limits (1 MB text / 10 MB PNG image), 0.5 s polling, file permissions, excluded pasteboard types, limits list, and verification notes come from repository `README.md` and `Sources/main.swift`. No `.dmg`, stats, testimonials, or reviews. |
+| Simulator: open / close | `📋` menu-bar button, **Open ClipNest**, `Option + V` (`Alt + V`); `Escape`, outside click, tabbing out | Pass — each trigger opens and focuses the search box. `Escape` closes the shelf from non-interactive content and returns focus to the opener (or to the destination field when opened from it); in the clear confirmation, `Escape` cancels first, then closes. Tab from the last row closes the shelf and moves to "Read the privacy notes". Pressing the title or footer keeps focus on the dialog (no outline); Tab after the footer moves to the gear button; Shift+Tab from the title reaches the opener. Outside click closes with focus on the destination field. |
 | Simulator: search & keyboard | Type `Image`; `ArrowDown`/`ArrowUp`/`Home`/`End`; `Enter`; query persistence | Pass — `Image` filters 6 clips to 2 image rows and announces "2 clips match “Image”." Arrow keys move between rows; `Enter` pastes and closes; the query persists across reopen; Clear search restores 6 clips. |
-| Simulator: paste & images | Click/Paste a clip into the live destination; image clips | Pass — text appends as a new paragraph; first image clip pastes a real PNG `img.dest-image` into the field; focus moves to the destination; shelf closes. |
-| Simulator: copy-only | Copy button keeps the shelf open and leaves the destination unchanged | Pass — notice "Copied the … clip to your clipboard…" in the popover footer; shelf stays open. Text copy puts the exact clip text on the clipboard; image copy places `image/png` on the clipboard. |
+| Simulator: paste & images | Click/Paste a clip into the live destination; image clips | Pass — text appends as a new paragraph; image clip pastes a real PNG `img.dest-image` into the field; focus moves to the destination; shelf closes. |
+| Simulator: copy-only | Copy button keeps the shelf open and leaves the destination unchanged | Pass — notice "Copied … to your clipboard…" in the footer; shelf stays open. Text copy writes the exact link to the clipboard; image copy places `image/png` on the clipboard. Legacy `execCommand("copy")` fallback receives the exact link when `writeText` rejects. |
 | Simulator: delete | Trash button on a row | Pass — row count 6 → 5, counter `5 / 100`, action announced, focus moves to the next delete button. |
-| Simulator: settings | Gear view, limits, clear confirmation, Reset demo | Pass — six limit radios; choosing 25 updates the counter (`5 / 25`); "Clear history…" opens an in-popover `alertdialog` focusing **Cancel**; confirming empties history (`0 / 25`) and focuses **Reset demo**; Reset demo restores 6 clips, `6 / 100`, clears the query and destination, and focuses search. |
-| Clipboard failure handling | Blocked Clipboard API; unsupported image copy; legacy `execCommand` fallback; code blocks | Pass — with rejecting `writeText`/`write` and failing `execCommand`, notices appear inside the popover and it stays open with focus restored. Legacy text fallback succeeds and keeps the popover open. Code blocks copy exact commands on success and show an inline error message on blocked copy. |
-| Keyboard, focus & semantics | Landmarks, skip link, visible focus, dialog roles, live regions, accessible names, focus retention | Pass — `header`, `nav`, `main`, `footer`, single `h1`; shelf is a labelled `dialog` with a searchbox and `tabIndex={-1}`, so a press on non-interactive content (title, footer, note text) keeps focus on the dialog instead of dropping it to `<main>`; clear confirmation is an `alertdialog`; result counts and actions use polite live regions. Clip buttons' accessible names contain their visible text plus the paste action. `Escape` is handled at document level while the shelf is open. |
-| Axe scan | Base page, open shelf, clear-confirmation state | Pass — **0 violations** in each state. 5 `color-contrast` "incomplete" items (elements on transparent/stage backgrounds, e.g. "Clear field" at 10.41:1, shortcut hint at 10.41:1) were checked manually from computed colours; the menu-bar `📋` label is flagged "incomplete" for label-in-name because the glyph is an emoji, and its accessible name now includes `📋`. |
-| Rendered contrast | 57 visible text/background pairs sampled from computed styles at 1440 (base + shelf + settings) | Pass — smallest ratios: 4.67 (primary button hover), 5.24 (ink on terracotta, accent on ink), 5.31 (accent-strong on bg), 5.39 (help text on stage). All ≥ 4.5:1; focus and control-border pairs ≥ 3.3:1. |
-| Target sizes | All visible links, buttons, summaries, limit chips, inputs, and the destination at 320 and 1440, with the shelf closed and open | Pass — every measured interactive target is **≥ 44×44px**; none below 44, none below 24. (Off-screen radio inputs are visually replaced by 44px labelled chips.) |
-| Reflow | Element bounds vs. viewport and internal scroll of every code block at 320, 375, 414, 768, 1024, 1440 (client widths 305, 360, 399, 753, 1009, 1425 with classic scrollbars) | Pass — zero elements outside the viewport, document `scrollWidth == clientWidth` at every width. All four terminal blocks have 0px horizontal overflow at every width; long paths wrap after `/` (or `.` for slash-free tokens) and `--self-test` is never split. Tables, step numbers, and the simulator popover stay inside the viewport at 320 and 375 (popover 255×500 at 320, 310×500 at 375). |
-| Reduced motion | Emulated `prefers-reduced-motion: reduce` | Pass — shelf `animation-name: none`, `scroll-behavior: auto`, control transitions `0s`; search, image filter, paste, open, and close still work. |
-| Token discipline | Search for hex, `rgb()`, `hsl()`, and `italic` in `src/**/*.tsx`, `src/**/*.ts` | Pass — 0 matches. |
-| Anti-Slop static design audit | `scripts/design_audit.py website --json` (10 files scanned) | 2 review candidates, both resolved: (1) `focus-removal` — `outline: none` is scoped to `.skip-target:focus` on the non-interactive `<main tabIndex="-1">`; all controls keep the global 3px `:focus-visible` ring. (2) `global-overflow-mask` — `overflow-x: clip` on `html, body` is a safety net, not a mask: bounds checks above confirm no content relies on clipping. |
+| Simulator: settings | Gear view, limits, clear confirmation, Reset demo | Pass — six limit radios; 25 updates the counter (`5 / 25`); "Clear history…" opens an in-popover `alertdialog` focusing **Cancel**; confirming empties history (`0 / 25`) and focuses **Reset demo**; Reset demo restores 6 clips, `6 / 100`, clears the query, and focuses search. |
+| Clipboard failure handling | Blocked Clipboard API; legacy fallback; code blocks | Pass — with rejecting `writeText`/`write`, notices appear inside the popover and it stays open. Legacy text fallback succeeds and keeps the popover open. Code blocks copy exact clone and self-test commands and show an inline error when blocked. |
+| Keyboard, focus & semantics | Landmarks, skip link, visible focus, dialog roles, live regions, accessible names | Pass — `header`, `nav` (primary + section shortcuts), `main`, named `region`, `footer`; single `h1`; shelf is a labelled `dialog` with a searchbox and `tabIndex={-1}`; clear confirmation is an `alertdialog`; result counts and actions use polite live regions. |
+| Mobile navigation | Menu toggle below 54rem | Pass — opening the menu moves focus to the first link, so Tab walks all four links, GitHub, and the toggle; icon morphs to an X; Escape closes the menu and returns focus to the toggle; outside pointer down closes it without stealing focus; crossing to desktop width closes it; link clicks close it; focus states remain visible; 44px targets. The shortcut strip below the hero is plain navigation with no `aria-current` fake-tab state. |
+| axe-core | Base, shelf, settings, confirm, mobile menu | Pass — **0 violations** at 1440 (base, shelf, settings, clear confirmation) and at 320 (base, mobile menu open, shelf open). `color-contrast` and `color-contrast-enhanced` return many "incomplete" nodes because of gradients, `color-mix`, and backdrop filters; those pairs are covered by the computed worst-case matrix above. |
+| Reflow | 320, 375, 414, 768, 1024, 1440 | Pass — `scrollWidth === clientWidth` at every width; 0 elements extend past the viewport; code blocks and the actions table have no horizontal overflow (`scrollWidth === clientWidth`). |
+| Target sizes | All visible links, buttons, inputs, summaries, and radio chips | Pass — 0 targets below 44×44 CSS px at 320, 375, 414, 768, 1024, 1440 (closed state). |
+| Reduced motion | `prefers-reduced-motion: reduce` | Pass — `scroll-behavior: auto`, button/tab transitions `0s`, shelf `animation-name: none`; opening and using the shelf still works. |
+| Token discipline | `src/**/*.tsx`, `src/**/*.ts` | Pass — no hex, `rgb()`, `hsl()`, or italic declarations; all colour and type tokens live in `src/index.css`. |
+| Visual review | Screenshots at 320, 375, 768, 1024, 1440; open shelf, settings, mobile menu, full pages; new OG image | Reviewed — dark night-sky hero, floating glass nav, horizon arc, dark showcase and shelf, single-column mobile cards, solid mobile menu, 1200×630 share image. |
+| Static design audit | `design_audit.py website` | Reviewed — 10 source files, 29 contextual candidates: gradients (night-sky ground, horizon arc, glass and brand tiles), backdrop blur on the glass nav/eyebrow/tab strip, `.skip-target:focus` outline removal on the `main` target (controls keep their 3px ring), and `overflow-x: clip` on `html, body` to contain the horizon artwork (verified zero horizontal overflow). No hex or italic values in TS/TSX. |
 
-**Post-audit fix (verified).** An independent audit found that clicking non-focusable content inside the popover (the "Clipboard Shelf" title, the footer, or the clear-confirmation message) moved focus to `<main>`, after which `Escape` no longer closed the shelf and `Tab` could reach page content behind it. Fixed in `Simulator.tsx`: the dialog container is now programmatically focusable, non-interactive presses focus it, and `Escape` is handled at document level while the shelf is open. Re-verified in Chromium: clicking the title or footer leaves `document.activeElement` on `#clipnest-shelf`; `Escape` closes and returns focus to **Open ClipNest** at `scrollY` 0; `Tab` after a footer click moves to **Open settings** inside the shelf; clicking the confirmation message and pressing `Escape` cancels the confirmation (focus returns to **Clear history…**), and a second `Escape` closes the shelf. Axe still reports 0 violations, and dead code flagged in the same audit (`DemoImage.blob` assembly, unused `gearRef`, unused `pendingFocus` variant, unused `className` prop) was removed.
+### Known limits
 
-### Known limits and unverified items
-
-- **Browser coverage:** all browser checks ran in Chromium (desktop engine, cloud preview). Safari, Firefox, and physical iOS/Android devices were not tested.
-- **Fonts:** Georgia and Calibri are not installed in the Linux test environment, so screenshots used the stack's fallback serif/sans/mono faces. On macOS, Georgia and Calibri will render first; the layout is fluid and wraps at the same breakpoints, but exact line breaks may differ slightly.
-- **Real macOS app:** the simulator reproduces behavior from `Sources/main.swift` (limits, search matching `Image`, clipboard semantics, paste flow) and writes to the browser clipboard during copy tests. Real menu-bar, Accessibility permission prompts, and auto-paste into other apps were not re-run on a Mac as part of this site check. As the repository notes, auto-paste was verified there after a stale-grant reset; global shortcut and image pasting were not independently verified end to end.
-- **Real clipboard read in tests:** copy-only writes were verified via the Clipboard API (exact text; `image/png` for images). Failure paths were verified with stubbed Clipboard APIs, not by changing browser permissions.
-- **Railway:** `npm run build` and `npm run start` were verified locally, and `railway.json` is included, but no live Railway deployment or DNS/custom-domain check was performed from this environment. Canonical, OG, and Twitter URLs are configured for `https://clipnest.vibhavgpt.com`.
-- **Social previews:** the 1200×630 `og-image.png` was rendered and inspected locally; how each external platform crops or caches it was not verified.
-- **Screen readers:** accessibility was checked with axe-core, DOM/role/name inspection, and focus-flow tests; it was not manually tested with VoiceOver or NVDA.
-- **Design audit scope:** the static audit script reports source-review candidates only. It does not measure rendered contrast, layout, keyboard behavior, or performance; those are covered by the browser checks above.
+- Browser checks ran in cloud Chromium only; Firefox, Safari, VoiceOver, and real macOS were not tested here.
+- Fonts are Latin subsets; other scripts fall back to system fonts.
+- Axe marks gradient/translucent-surface text as incomplete; the computed matrix covers the token pairs and worst-case composites used.
+- The live simulator stores its state in memory only and resets on reload. It never reads real clipboard history; copy buttons write to the real clipboard.
+- Railway deployment and external share-card rendering were not re-verified after this redesign.
