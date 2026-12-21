@@ -1,0 +1,81 @@
+# ClipNest website
+
+Single-page product site for [ClipNest](https://github.com/Shourya-Thoota/ClipNest), a local macOS menu-bar clipboard history for text and images. It explains how `Option + V` works, how to build `Clipboard Shelf.app` from source, and what the app stores and asks for. The hero contains a live, working **ClipNest `Option + V` simulator**.
+
+The site is a static frontend. It has no analytics, cookies, backend, or download buttons, and it does not connect to the real macOS app. All product facts come from the repository's `README.md` and `Sources/main.swift`.
+
+## Stack
+
+- React 19 + TypeScript
+- Vite 8
+- Tailwind CSS 4 (theme tokens mapped from CSS custom properties in `src/index.css`)
+- `serve` for the production static server
+
+## Run locally
+
+```bash
+cd website
+npm install
+npm run dev       # http://localhost:3000
+```
+
+Production build and server:
+
+```bash
+npm run build     # outputs dist/
+npm run start     # serve -s dist on ${PORT:-3000}
+npm run typecheck # tsc --noEmit
+```
+
+## Railway
+
+The repository includes `railway.json` in this folder. To deploy on Railway, create a service from the GitHub repo and use:
+
+- **Root directory:** `website`
+- **Build command:** `npm run build` (Nixpacks detects it; `npm ci && npm run build` also works)
+- **Start command:** `npm run start` (set in `railway.json`)
+- **Environment variables:** none required. Railway provides `PORT`; the start script falls back to `3000`.
+
+`serve -s dist` serves the built single page and returns `index.html` for unknown paths. `public/` assets (`favicon.svg`, `og-image.png`) are copied into `dist/` by Vite.
+
+The canonical URL, Open Graph and Twitter tags, and `og:image` URLs point to `https://clipnest.vibhavgpt.com`. If the site moves to another domain, update those values in `index.html`.
+
+## Structure
+
+```
+website/
+├─ index.html                  meta, canonical URL, OG/Twitter tags, noscript fallback
+├─ public/
+│  ├─ favicon.svg              inline SVG clipboard mark (charcoal + terracotta)
+│  └─ og-image.png             1200×630 share image
+├─ src/
+│  ├─ App.tsx                  page sections, copy, links, required commands
+│  ├─ main.tsx                 React entry
+│  ├─ index.css                design tokens, base styles, component styles, motion
+│  ├─ components/
+│  │  ├─ Simulator.tsx         live clip-on-demand shelf demo
+│  │  ├─ CodeBlock.tsx         terminal block with copy button and failure notice
+│  │  └─ Icon.tsx              inline SVG icon set
+│  └─ lib/
+│     ├─ clipboard.ts          Clipboard API copy + execCommand fallback
+│     └─ demoImages.ts         sample PNG clips drawn on canvas from CSS tokens
+├─ railway.json                Railway build/deploy settings
+├─ vite.config.ts
+└─ tsconfig.json
+```
+
+## Editing
+
+- **Copy and facts** live in `src/App.tsx` as plain JSX and constants (`GITHUB_URL`, `BUILD_COMMANDS`, `RESET_TCC_COMMAND`, `SELFTEST_COMMAND`, …). Keep product claims tied to the macOS app's source or README.
+- **Simulator behavior** lives in `src/components/Simulator.tsx`. The demo mirrors `Sources/main.swift`: limits `10 / 25 / 50 / 100 / 250 / 500` (default 100), search that matches image clips when you type `Image`, paste, copy-only, delete, clear history with confirmation, and Reset demo. Sample clips are fake and the destination field only exists on the page.
+- **Design tokens** live at the top of `src/index.css`. Components use Tailwind utilities backed by `@theme inline` (for example `bg-bg`, `text-ink-muted`, `border-line`) or `var(--token)`. Do not add raw hex or rgb values to `.tsx` or `.ts` files. The only intentional raw colour outside `index.css` is `<meta name="theme-color" content="#F5F0E8">` in `index.html` and the artwork in `public/favicon.svg`.
+- **Share image**: `public/og-image.png` is 1200×630. Replace it with another 1200×630 PNG if the hero copy changes.
+
+See [DIRECTION.md](DIRECTION.md) for the design direction, token rationale, contrast matrix, and the acceptance record of verified checks and known limits.
+
+## Simulator notes
+
+- Open the shelf with the `📋` menu-bar icon, the **Open ClipNest** button, or `Option + V` (also `Alt + V` on non-Mac keyboards).
+- `Escape`, clicking outside, or tabbing out closes the shelf and returns focus without scrolling the page.
+- Copy actions use the async Clipboard API. If the browser blocks it, the UI shows an inline message and keeps focus in place; text copies fall back to `execCommand("copy")` where available. For images, the demo copies a PNG `ClipboardItem` when the browser supports it.
+- The simulator never reads your real clipboard history; copy buttons write to your real clipboard, like any copy button on a web page.
