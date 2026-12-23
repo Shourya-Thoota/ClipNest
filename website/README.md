@@ -32,14 +32,21 @@ npm run typecheck # tsc --noEmit
 
 ## Railway
 
-The repository includes `railway.json` in this folder. To deploy on Railway, create a service from the GitHub repo and use:
+The repository is ready for Railway's default Railpack builder. The repo root has a small `package.json` and `package-lock.json` that delegate to `website/`, so Railway can build from the repository root with no dashboard changes. The root `railway.json` and `website/railway.json` both select the `RAILPACK` builder (the old `NIXPACKS` value is retired).
 
-- **Root directory:** `website`
-- **Build command:** `npm run build` (Nixpacks detects it; `npm ci && npm run build` also works)
-- **Start command:** `npm run start` (set in `railway.json`)
-- **Environment variables:** none required. Railway provides `PORT`; the start script falls back to `3000`.
+1. Create a Railway service from the GitHub repo `Shourya-Thoota/ClipNest`.
+2. Leave **Root Directory** empty (repo root). Setting it to `website` also works.
+3. Leave **Build Command** and **Start Command** on their defaults. If you set them yourself:
+   - With root directory at the repo root: build `npm run build`, start `npm run start`.
+   - With root directory set to `website`: build `npm ci --include=dev && npm run build`, start `npm run start`.
+4. Add no environment variables. Railway provides `PORT`; `serve` listens on `0.0.0.0:$PORT` (fallback `3000`). Add a public domain under **Settings → Networking** if needed.
 
-`serve -s dist` serves the built single page and returns `index.html` for unknown paths. `public/` assets (`favicon.svg`, `og-image.png`) are copied into `dist/` by Vite.
+What happens:
+
+- With the default repo-root directory, Railpack detects Node from the root `package.json`, runs `npm ci` at the root, then runs the root `build` script. That script installs the site from `website/package-lock.json`, builds with Vite, and writes `website/dist`. The root `start` script serves `website/dist` with `serve`.
+- With Root Directory set to `website`, Railpack detects Node from `website/package.json`, runs `npm ci` and `npm run build` there, then runs `serve -s dist` on `PORT`.
+- `serve -s dist` serves the single page and returns `index.html` for unknown paths. `public/` assets (`favicon.svg`, `og-image.png`, fonts, OFL notices) are copied into `dist/` by Vite.
+- `railway.json` is legacy config-as-code. New Railway services may ignore it; the root `package.json` scripts are enough because Railpack runs them automatically.
 
 The canonical URL, Open Graph and Twitter tags, and `og:image` URLs point to `https://clipnest.vibhavgpt.com`. If the site moves to another domain, update those values in `index.html`.
 
@@ -63,7 +70,7 @@ website/
 │  └─ lib/
 │     ├─ clipboard.ts          Clipboard API copy + execCommand fallback
 │     └─ demoImages.ts         sample PNG clips drawn on canvas from CSS tokens
-├─ railway.json                Railway build/deploy settings
+├─ railway.json                Railway Railpack settings (repo root also has deployment package.json + railway.json)
 ├─ vite.config.ts
 └─ tsconfig.json
 ```

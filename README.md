@@ -86,6 +86,12 @@ This is an early native Swift/AppKit and SwiftUI app. The history self-test chec
 
 Run it while the app is closed. It uses a temporary history file and resets the saved history limit to its default. Automatic pasting has worked on the original Mac after fixing a stale Accessibility grant. Global shortcut and image pasting haven't yet been independently verified end to end across apps or macOS versions.
 
+## 🌐 Website
+
+The product website lives in [`website/`](website/README.md). It is a Vite + React app with a live `Option + V` simulator.
+
+For Railway, connect the repository and leave the root directory empty (the default), or set it to `website`. The root `package.json` builds and serves the site with Railpack, and no environment variables are needed beyond Railway's `PORT`. See [`website/README.md`](website/README.md#railway) for the full steps.
+
 ## 🛠️ Contributing
 
 Ideas, fixes, and thoughtful improvements are welcome! Open an issue to discuss a bigger change, or fork the repo and send a pull request. Please keep clipboard contents local and avoid committing personal data, build artifacts, or secrets. 💛
