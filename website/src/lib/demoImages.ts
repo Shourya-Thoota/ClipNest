@@ -96,7 +96,7 @@ function drawShelf(): DemoImage {
   const muted = token("--ink-muted");
   const accent = token("--accent");
   const accentStrong = token("--accent-strong");
-  const coral = token("--coral");
+  const butter = token("--butter");
 
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -118,7 +118,7 @@ function drawShelf(): DemoImage {
   ctx.restore();
 
   // Top shelf items.
-  fillRoundRect(ctx, 82, 56, 88, 70, 9, coral);
+  fillRoundRect(ctx, 82, 56, 88, 70, 9, butter);
   fillRoundRect(ctx, 96, 72, 46, 6, 3, dark);
   fillRoundRect(ctx, 96, 86, 58, 6, 3, dark);
   fillRoundRect(ctx, 96, 100, 34, 6, 3, dark);
@@ -142,12 +142,12 @@ function drawShelf(): DemoImage {
   fillRoundRect(ctx, 222, 162, 80, 76, 9, ink);
   fillRoundRect(ctx, 238, 180, 48, 6, 3, bg);
   fillRoundRect(ctx, 238, 196, 34, 6, 3, bg);
-  fillRoundRect(ctx, 238, 212, 42, 6, 3, coral);
+  fillRoundRect(ctx, 238, 212, 42, 6, 3, butter);
 
   fillRoundRect(ctx, 322, 180, 78, 58, 9, panel);
   strokeRoundRect(ctx, 322, 180, 78, 58, 9, muted, 2);
   fillRoundRect(ctx, 338, 196, 40, 6, 3, ink);
-  fillRoundRect(ctx, 338, 210, 46, 6, 3, coral);
+  fillRoundRect(ctx, 338, 210, 46, 6, 3, butter);
 
   // Shelf boards sit in front of the items' bases.
   fillRoundRect(ctx, 46, 124, 392, 10, 5, muted);
@@ -157,7 +157,7 @@ function drawShelf(): DemoImage {
 }
 
 function drawPalette(): DemoImage {
-  const alt = "Four-color palette card: coral, aurora blue, ice, and night navy";
+  const alt = "Four-color palette card: butter, lilac, mint, and plum";
   const made = makeContext();
   if (!made) {
     return { dataUrl: "", alt };
@@ -167,8 +167,9 @@ function drawPalette(): DemoImage {
   const bg = token("--bg");
   const ink = token("--ink");
   const muted = token("--ink-muted");
-  const accent = token("--accent");
-  const coral = token("--coral");
+  const lilac = token("--accent");
+  const butter = token("--butter");
+  const mint = token("--success");
   const night = token("--surface-3");
   const serif = token("--type-display");
   const mono = token("--type-mono");
@@ -176,7 +177,7 @@ function drawPalette(): DemoImage {
 
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  strokeRoundRect(ctx, 14, 14, 452, 292, 16, accent, 3);
+  strokeRoundRect(ctx, 14, 14, 452, 292, 16, lilac, 3);
 
   ctx.fillStyle = ink;
   ctx.font = `italic 400 44px ${serif}`;
@@ -188,9 +189,9 @@ function drawPalette(): DemoImage {
   ctx.fillText("ClipNest samples", 44, 102);
 
   const swatches = [
-    { color: coral, hex: token("--coral"), outline: false },
-    { color: accent, hex: token("--accent"), outline: false },
-    { color: ink, hex: token("--ink"), outline: false },
+    { color: butter, hex: token("--butter"), outline: false },
+    { color: lilac, hex: token("--accent"), outline: false },
+    { color: mint, hex: token("--success"), outline: false },
     { color: night, hex: token("--surface-3"), outline: true },
   ];
 
@@ -207,7 +208,7 @@ function drawPalette(): DemoImage {
 
   ctx.fillStyle = muted;
   ctx.font = `400 16px ${sans}`;
-  ctx.fillText("coral · aurora · ice · night", 44, 288);
+  ctx.fillText("butter · lilac · mint · plum", 44, 288);
 
   return finish(canvas, alt);
 }

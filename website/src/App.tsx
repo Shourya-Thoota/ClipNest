@@ -166,8 +166,13 @@ export function App() {
 
             <h1 id="hero-title" className="hero-title">
               <span className="hero-line">Your clipboard deserves</span>{" "}
-              <span className="hero-line hero-title-muted">a little memory.</span>
+              <span className="hero-line hero-title-serif">a little memory.</span>
             </h1>
+
+            <div className="hero-notes" aria-hidden="true">
+              <span className="hero-note hero-note-butter">copied!</span>
+              <span className="hero-note hero-note-lilac">found it.</span>
+            </div>
 
             <div className="hero-row">
               <div className="hero-actions-block">
@@ -263,7 +268,7 @@ export function App() {
               ))}
             </ol>
 
-            <div className="local-band on-dark">
+            <div className="local-band">
               <div className="local-band-copy">
                 <p className="local-kicker">05 · Local</p>
                 <h3 className="local-title">
@@ -674,7 +679,7 @@ export function App() {
         <section className="closing" aria-labelledby="closing-title">
           <div className="page-shell closing-inner">
             <h2 id="closing-title" className="closing-title">
-              Build it locally. <span className="closing-muted">Keep it yours.</span>
+              Build it locally. <span className="closing-serif">Keep it yours.</span>
             </h2>
             <p className="closing-lead">
               ClipNest is MIT-licensed, built in Swift, and stores history on your Mac. Clone the
