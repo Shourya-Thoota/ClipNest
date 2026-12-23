@@ -12,7 +12,7 @@ The site is a static frontend. It has no analytics, cookies, backend, or downloa
 - Self-hosted Instrument Sans and Instrument Serif italic (SIL Open Font License; Latin subsets and licence texts in `public/fonts/`)
 - `serve` for the production static server
 
-The look follows the deep-space showcase style of `vibhavgpt.com`: night-sky navy, aurora blue, soft coral, glass pills, a planet horizon behind the hero, and large light type with italic serif accents.
+The look is ClipNest's own **midnight stationery desk**: deep plum night, lilac and butter accents, peach rim light, tucked paper notes, rounded glass bars, a violet horizon with a butter rim behind the hero, and large light type with an italic serif hero line.
 
 ## Run locally
 
@@ -49,7 +49,7 @@ The canonical URL, Open Graph and Twitter tags, and `og:image` URLs point to `ht
 website/
 ├─ index.html                  meta, canonical URL, OG/Twitter tags, noscript fallback
 ├─ public/
-│  ├─ favicon.svg              inline SVG clipboard mark (night navy + aurora gradient)
+│  ├─ favicon.svg              inline SVG clipboard mark (plum ground + butter-to-lilac gradient)
 │  ├─ og-image.png             1200×630 dark share image
 │  └─ fonts/                   Instrument Sans + Instrument Serif italic woff2 (Latin subsets) and OFL licence texts
 ├─ src/
@@ -72,7 +72,7 @@ website/
 
 - **Copy and facts** live in `src/App.tsx` as plain JSX and constants (`GITHUB_URL`, `BUILD_COMMANDS`, `RESET_TCC_COMMAND`, `SELFTEST_COMMAND`, …). Keep product claims tied to the macOS app's source or README.
 - **Simulator behavior** lives in `src/components/Simulator.tsx`. The demo mirrors `Sources/main.swift`: limits `10 / 25 / 50 / 100 / 250 / 500` (default 100), search that matches image clips when you type `Image`, paste, copy-only, delete, clear history with confirmation, and Reset demo. Sample clips are fake and the destination field only exists on the page.
-- **Design tokens** live at the top of `src/index.css` (deep night-sky navy, aurora blue, soft coral, ink, glass, and line tokens) and are mapped for Tailwind through `@theme inline`. Components use `var(--token)`, `color-mix()` with tokens, or Tailwind theme utilities. Do not add raw hex or rgb values to `.tsx` or `.ts` files. The only intentional raw colour outside `index.css` is the artwork in `public/favicon.svg`, the raster `public/og-image.png`, `<meta name="theme-color" content="#050b16">`, and the `<noscript>` fallback in `index.html`. Fonts are local woff2 files in `public/fonts/`.
+- **Design tokens** live at the top of `src/index.css` (deep plum night, lilac, butter, peach, ink, glass, and line tokens) and are mapped for Tailwind through `@theme inline`. Components use `var(--token)`, `color-mix()` with tokens, or Tailwind theme utilities. Do not add raw hex or rgb values to `.tsx` or `.ts` files. The only intentional raw colour outside `index.css` is the artwork in `public/favicon.svg`, the raster `public/og-image.png`, `<meta name="theme-color" content="#0f0b1e">`, and the `<noscript>` fallback in `index.html`. Fonts are local woff2 files in `public/fonts/`.
 - **Share image**: `public/og-image.png` is 1200×630. Replace it with another 1200×630 PNG if the hero copy changes.
 
 See [DIRECTION.md](DIRECTION.md) for the design direction, token rationale, worst-case contrast matrix, and the acceptance record of verified checks and known limits.
