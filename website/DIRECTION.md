@@ -109,6 +109,7 @@ Normal text requires ≥ 4.5:1; large text and essential UI boundaries require �
 
 | Gate | Check | Result |
 | --- | --- | --- |
+| Railway build entry | Clean copy: root `npm run build`, then root `npm run start` with `PORT=3123` | Pass — root scripts install from `website/package-lock.json`, build `website/dist`, and serve HTTP 200 on `*:3123` (`/` and `/og-image.png`). Root `package.json`, `package-lock.json`, `railway.json`, and `website/railway.json` target Railpack; the old `NIXPACKS` builder value was replaced. Live Railway redeploy not checked here. |
 | Typecheck / build | `npx tsc --noEmit`, `npm run build` | Pass — both exit 0. Output: one JS bundle (~268 kB, ~81 kB gzip), one CSS file (~61 kB, ~12 kB gzip), two self-hosted woff2 fonts with their OFL licence texts, `og-image.png` (488 KB, 1200×630), favicon. |
 | Fonts and assets | `/fonts/*.woff2`, `/fonts/OFL-*.txt`, `/og-image.png`, `/favicon.svg` | Pass — all HTTP 200 with correct types. Instrument Sans and Instrument Serif italic report `loaded`; hero renders in Instrument Sans and serif accents in Instrument Serif italic. |
 | Production server | `serve -s dist`; fresh loads; console capture | Pass — HTTP 200; **0 console errors, 0 console warnings, 0 page errors**. |
@@ -138,4 +139,4 @@ Normal text requires ≥ 4.5:1; large text and essential UI boundaries require �
 - Fonts are Latin subsets; other scripts fall back to system fonts.
 - Axe marks gradient/translucent-surface text as incomplete; the computed matrix covers the token pairs and worst-case composites used.
 - The live simulator stores its state in memory only and resets on reload. It never reads real clipboard history; copy buttons write to the real clipboard.
-- Railway deployment and external share-card rendering were not re-verified after this update.
+- The live Railway deployment was not checked from this environment. The root build and start scripts were tested in a clean local copy. External share-card rendering was not re-verified.

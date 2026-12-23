@@ -1,0 +1,13 @@
+{
+  "name": "clipnest",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Deployment entry for the ClipNest website in website/.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "cd website && npm ci --include=dev && npm run build",
+    "start": "cd website && npm run start"
+  }
+}
