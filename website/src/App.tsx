@@ -9,9 +9,9 @@ const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 const capabilities = [
   {
     num: "01",
-    name: "Text & Images",
-    text: "Remembers text up to 1 MB and images up to 10 MB. Images are saved as PNG, so the shelf keeps screenshots as well as words.",
-    fact: "Text ≤ 1 MB · Image ≤ 10 MB (PNG)",
+    name: "Text, Images & PNG Conversion",
+    text: "Remembers text up to 1 MB and images up to 10 MB. Every copied image, whether it arrives as PNG or TIFF, is converted to PNG automatically, so screenshots and pictures come back in one standard format.",
+    fact: "Text ≤ 1 MB · Image ≤ 10 MB · Auto-converted to PNG",
   },
   {
     num: "02",
@@ -50,7 +50,7 @@ const navItems = [
 ];
 
 const showcaseTabs = [
-  { href: "#capabilities", label: "Shelf", note: "Paste text and images" },
+  { href: "#capabilities", label: "Shelf", note: "Text, images, PNG conversion" },
   { href: "#how-to-use", label: "Shortcut", note: "Option + V from any app" },
   { href: "#privacy", label: "Private", note: "No network features" },
   { href: "#status", label: "Status", note: "Source only, early build" },
@@ -171,7 +171,7 @@ export function App() {
 
             <div className="hero-notes" aria-hidden="true">
               <span className="hero-note hero-note-butter">copied!</span>
-              <span className="hero-note hero-note-lilac">found it.</span>
+              <span className="hero-note hero-note-lilac">saved as PNG.</span>
             </div>
 
             <div className="hero-row">
@@ -249,7 +249,8 @@ export function App() {
               </h2>
               <p className="section-lead">
                 ClipNest lives in your menu bar and keeps a searchable shelf of recent text and
-                images. Here is what it keeps, and how you get it back.
+                images, converting every copied image to PNG. Here is what it keeps, and how you
+                get it back.
               </p>
             </div>
 
