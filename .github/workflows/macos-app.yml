@@ -26,11 +26,15 @@ permissions:
 jobs:
   build-and-self-test:
     name: Build and self-test
-    # macOS 15 image (arm64) with Xcode 16.4 by default. Its SDK still allows
-    # the macOS 10.15 deployment target. Xcode 27 (the xcode-27 image, and
-    # whatever macos-latest moves to later) requires macOS 12 or later.
+    # macOS 15 image (arm64). Xcode 16.4 is pinned below because its SDK still
+    # allows the macOS 10.15 deployment target; Xcode 27 (the xcode-27 image,
+    # and whatever macos-latest moves to later) requires macOS 12 or later.
     runs-on: macos-15
     timeout-minutes: 20
+    env:
+      # The image also has Xcode 26.x. Pin the Xcode the README names so a
+      # change to the image default cannot make the docs wrong.
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
