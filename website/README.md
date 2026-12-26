@@ -72,7 +72,7 @@ All JSON endpoints live in `server.mjs`. History is stored per VibhavGPT account
 
 **Sign-in flow and the Shuttle name.** VibhavGPT only accepts its connector flows, so ClipNest reuses the working Shuttle extension flow on the server. The browser opens `https://vibhavgpt.com/connect/decanet?state=shuttle-…&prompt=login`, and VibhavGPT’s consent page names **Shuttle**. The server never receives the user’s VibhavGPT password; it exchanges the completed Shuttle session for the account identity, then immediately logs the Shuttle session out. The macOS app and the site both disclose the Shuttle name on the consent page.
 
-**Token handling.** ClipNest tokens are 32 random bytes, base64url-encoded. Only the SHA-256 hash is stored in the `sessions` table. The app keeps the token locally in `~/Library/Application Support/Clipboard Shelf/account.json` with mode 0600.
+**Token handling.** ClipNest tokens are 32 random bytes, base64url-encoded. Only the SHA-256 hash is stored in the `sessions` table. The app keeps the token locally in `~/Library/Application Support/Clipboard Shelf/account.json` with mode 0600. Each signed-in Mac has its own token. Sessions slide: every authenticated request (account check, sync, clear, sign-out) updates `last_used`, and a token that has gone 30 days without one is deleted and returns `401` with `{ "error": "Session expired. Sign in again." }`. Idle session rows are also deleted when the server starts and when a new sign-in creates a session. Expiry removes only the session, never the account or its history.
 
 **Product limits** (constants at the top of `server.mjs`, kept in step with `Sources/History.swift` and the site copy):
 
@@ -86,10 +86,11 @@ All JSON endpoints live in `server.mjs`. History is stored per VibhavGPT account
 | Clips / deletions per request | 600 each |
 | Deletion tombstones | 30 days |
 | Sign-in attempt lifetime | 10 minutes |
+| Session inactivity limit | 30 days (any authenticated request resets the timer; expired sessions are deleted and return 401) |
 
 **Sync rules.** Each account has a monotonically increasing revision. Clients send `since` (their last seen revision), any clips they have not uploaded yet (`{ id, text, date, image }`, `date` in epoch milliseconds), and pending deletions (`{ id, at }`). They receive clips and deletions newer than `since`, plus `clearedAt` when the account’s history was cleared. IDs are clip UUIDs, so retries are idempotent. A deletion removes any stored clip with that ID, records a tombstone so an old device cannot re-upload it, and is returned to other devices. Clearing history bumps the revision and sets `clearedAt`; clips dated at or before `clearedAt` are ignored and removed. If a client’s `since` is ahead of the server (for example after a database reset), the response sets `reset: true` and returns the full current state; the app then uploads its local clips again. The server stores clipboard history unencrypted.
 
-**Sign-out and timing on the Mac.** Signing out flushes pending clears and deletes, calls `POST /api/account/signout`, and only then deletes `account.json`. If a step fails, the app stays signed in and shows the error, so queued clears and deletes are never dropped. A copy uploads within a second or two on the Mac where it was made; other signed-in Macs receive it on their next sync, every 30 seconds or when the shelf opens.
+**Sign-out and timing on the Mac.** Signing out flushes pending clears and deletes, calls `POST /api/account/signout`, and only then deletes `account.json`. If a step fails, the app stays signed in and shows the error, so queued clears and deletes are never dropped. A copy uploads within a second or two on the Mac where it was made; other signed-in Macs receive it on their next sync, every 30 seconds or when the shelf opens. When the server returns `401` for an expired token on sync or clear, the app removes `account.json`, stops sync, and shows the session-expired message; a `401` from sign-out also finishes the local sign-out.
 
 ## Structure
 
