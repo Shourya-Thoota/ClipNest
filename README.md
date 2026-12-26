@@ -118,6 +118,12 @@ PASS: deduplication, ordering, bounds, persistence, deletion, clear, image dedup
 
 Run it while the app is closed. It uses a temporary history folder and resets the saved history limit to its default.
 
+### Continuous integration
+
+[`.github/workflows/macos-app.yml`](.github/workflows/macos-app.yml) builds Clipboard Shelf.app with `./build.sh` on a GitHub-hosted macOS runner and then runs the self-test. It runs on pushes to `main` and on pull requests that change `Sources/`, `Resources/`, `build.sh`, or the workflow file, and it can be started by hand from the **Actions** tab (**macOS app** → **Run workflow**).
+
+The job uses the `macos-15` runner, which comes with Xcode 16.4. That toolchain still allows the macOS 10.15 deployment target; Xcode 27 and later require macOS 12 or later, so the workflow does not use `macos-latest` or `xcode-27`. The job fails if either the Intel (`x86_64`) or Apple silicon (`arm64`) slice is missing, if `LSMinimumSystemVersion` is not `10.15`, or if either expected `PASS:` line is missing from the self-test output.
+
 **Verification notes:** automatic pasting has worked on the original Mac after fixing a stale Accessibility grant. The macOS 10.15+ compatibility rewrite, universal build script, drawn icon set, VibhavGPT sign-in, and sync client were added in December 2026 and have not yet been compiled or tested on a Mac in the repository; build with `./build.sh` and run the self-test first. Global shortcut and image pasting haven’t been independently verified end to end across apps or macOS versions, and cross-Mac sync hasn’t been tested against real VibhavGPT accounts yet.
 
 ## 🎨 Logo and icon

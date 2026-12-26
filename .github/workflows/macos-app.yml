@@ -1,0 +1,77 @@
+name: macOS app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Sources/**'
+      - 'Resources/**'
+      - 'build.sh'
+      - '.github/workflows/macos-app.yml'
+  pull_request:
+    paths:
+      - 'Sources/**'
+      - 'Resources/**'
+      - 'build.sh'
+      - '.github/workflows/macos-app.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: macos-app-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-self-test:
+    name: Build and self-test
+    # macOS 15 image (arm64) with Xcode 16.4 by default. Its SDK still allows
+    # the macOS 10.15 deployment target. Xcode 27 (the xcode-27 image, and
+    # whatever macos-latest moves to later) requires macOS 12 or later.
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Show toolchain versions
+        run: |
+          sw_vers
+          xcodebuild -version
+          swiftc --version
+
+      - name: Build Clipboard Shelf.app
+        run: ./build.sh
+
+      - name: Verify universal app and minimum macOS version
+        run: |
+          set -euo pipefail
+          APP="build/Clipboard Shelf.app"
+          BIN="$APP/Contents/MacOS/Clipboard Shelf"
+          ARCHS="$(lipo -archs "$BIN")"
+          echo "Architectures: $ARCHS"
+          for ARCH in x86_64 arm64; do
+            case " $ARCHS " in
+              *" $ARCH "*) ;;
+              *)
+                echo "::error::Missing $ARCH slice in $BIN (found: $ARCHS)."
+                exit 1
+                ;;
+            esac
+          done
+          MIN="$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist")"
+          echo "LSMinimumSystemVersion: $MIN"
+          if [ "$MIN" != "10.15" ]; then
+            echo "::error::Expected LSMinimumSystemVersion 10.15, found: $MIN"
+            exit 1
+          fi
+          test -f "$APP/Contents/Resources/AppIcon.icns"
+
+      - name: Run self-test
+        run: |
+          set -euo pipefail
+          BIN="build/Clipboard Shelf.app/Contents/MacOS/Clipboard Shelf"
+          "$BIN" --self-test | tee "$RUNNER_TEMP/self-test.log"
+          grep -Fx "PASS: sync merge, tombstones, clear cutoff, and limit" "$RUNNER_TEMP/self-test.log"
+          grep -Fx "PASS: deduplication, ordering, bounds, persistence, deletion, clear, image deduplication and persistence" "$RUNNER_TEMP/self-test.log"
