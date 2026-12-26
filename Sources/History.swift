@@ -376,7 +376,9 @@ final class History: ObservableObject {
             .filter { pendingSet.contains($0.id.uuidString.lowercased()) }
             .sorted { $0.date > $1.date }
         for clip in candidates {
-            let size = clip.text.utf8.count + ((clip.image?.count ?? 0) * 4 + 2) / 3 + 256
+            let imageBytes: Int = clip.image?.count ?? 0
+            let encodedImageBytes: Int = ((imageBytes * 4 + 2) / 3) + 256
+            let size: Int = clip.text.utf8.count + encodedImageBytes
             if !batch.isEmpty && batchBytes + size > Self.maxBatchBytes { break }
             batch.append(clip)
             batchBytes += size
@@ -579,7 +581,7 @@ final class History: ObservableObject {
 
     private func handleSessionExpired() {
         stopSignInPolling()
-        let lostPending = (stored?.pendingClear ?? false) || !(stored?.pendingDeleted?.isEmpty ?? true)
+        let lostPending = (stored?.pendingClear ?? false) || !(stored?.pendingDeleted.isEmpty ?? true)
         syncGeneration += 1
         stored = nil
         account = nil
