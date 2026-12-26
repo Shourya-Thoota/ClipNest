@@ -470,7 +470,8 @@ export function App() {
                     <dd>
                       The sign-in token lives in a separate file,{" "}
                       <code className="inline-code">account.json</code>, beside your history and
-                      readable only by your user.
+                      readable only by your user. The server expires the token after 30 days
+                      without use; synced history stays in your account.
                     </dd>
                   </div>
                   <div>
@@ -732,7 +733,9 @@ export function App() {
                     <code className="inline-code">
                       ~/Library/Application Support/Clipboard Shelf/account.json
                     </code>
-                    , readable only by your user.
+                    , readable only by your user. The server expires the token after 30 days
+                    without any sync or account request; a running ClipNest checks in every 30
+                    seconds, so active Macs stay signed in.
                   </p>
                   <p>
                     While signed in, clipboard text, images, deletions, and clears sync through{" "}

@@ -829,6 +829,10 @@ struct AccountView: View {
                     history.signOut()
                 }
             }
+            Text("Sign-in expires after 30 days without use. Your synced history stays in your account.")
+                .font(.system(size: 10))
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

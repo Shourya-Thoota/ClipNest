@@ -41,6 +41,7 @@ const MAX_CLIPS_PER_REQUEST = 600;
 const MAX_DELETED_PER_REQUEST = 600;
 const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const SIGN_IN_TTL_MS = 10 * 60 * 1000;
+const SESSION_IDLE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const SHUTTLE_STATE_RE = /^shuttle-[A-Za-z0-9_-]{35}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -73,6 +74,7 @@ db.exec(`
     created_at INTEGER NOT NULL,
     last_used INTEGER NOT NULL
   );
+  CREATE INDEX IF NOT EXISTS sessions_last_used ON sessions(last_used);
   CREATE TABLE IF NOT EXISTS revisions (
     account_id TEXT PRIMARY KEY,
     revision INTEGER NOT NULL DEFAULT 0
@@ -109,12 +111,13 @@ const q = {
     "INSERT INTO sessions (token_hash, account_id, created_at, last_used) VALUES (?, ?, ?, ?)",
   ),
   sessionByHash: db.prepare(`
-    SELECT s.token_hash, s.account_id, a.name, a.email, a.avatar_url
+    SELECT s.token_hash, s.account_id, s.last_used, a.name, a.email, a.avatar_url
     FROM sessions s JOIN accounts a ON a.account_id = s.account_id
     WHERE s.token_hash = ?
   `),
   touchSession: db.prepare("UPDATE sessions SET last_used = ? WHERE token_hash = ?"),
   deleteSession: db.prepare("DELETE FROM sessions WHERE token_hash = ?"),
+  deleteExpiredSessions: db.prepare("DELETE FROM sessions WHERE last_used <= ?"),
   ensureRevision: db.prepare(
     "INSERT OR IGNORE INTO revisions (account_id, revision) VALUES (?, 0)",
   ),
@@ -174,6 +177,13 @@ function transaction(fn) {
   }
 }
 
+// Remove sessions idle for at least SESSION_IDLE_TTL_MS. Expired tokens are also rejected
+// and deleted when presented, and pruned when a new session is created.
+function pruneExpiredSessions(now = Date.now()) {
+  q.deleteExpiredSessions.run(now - SESSION_IDLE_TTL_MS);
+}
+pruneExpiredSessions();
+
 function publicAccount(row) {
   return {
     account_id: row.account_id,
@@ -192,7 +202,12 @@ function authenticate(req) {
   const tokenHash = hashToken(match[1]);
   const row = q.sessionByHash.get(tokenHash);
   if (!row) throw new HttpError(401, "Session expired. Sign in again.");
-  q.touchSession.run(Date.now(), tokenHash);
+  const now = Date.now();
+  if (now - row.last_used >= SESSION_IDLE_TTL_MS) {
+    q.deleteSession.run(tokenHash);
+    throw new HttpError(401, "Session expired. Sign in again.");
+  }
+  q.touchSession.run(now, tokenHash);
   return { tokenHash, account: row };
 }
 
@@ -356,6 +371,7 @@ async function pollSignIn(state) {
   const now = Date.now();
 
   transaction(() => {
+    pruneExpiredSessions(now);
     q.upsertAccount.run(accountId, name, email, avatarUrl, now);
     q.ensureRevision.run(accountId);
     q.insertSession.run(hashToken(token), accountId, now, now);
