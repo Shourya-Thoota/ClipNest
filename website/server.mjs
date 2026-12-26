@@ -203,7 +203,7 @@ function authenticate(req) {
   const row = q.sessionByHash.get(tokenHash);
   if (!row) throw new HttpError(401, "Session expired. Sign in again.");
   const now = Date.now();
-  if (now - row.last_used >= SESSION_IDLE_TTL_MS) {
+  if (row.last_used <= now - SESSION_IDLE_TTL_MS) {
     q.deleteSession.run(tokenHash);
     throw new HttpError(401, "Session expired. Sign in again.");
   }

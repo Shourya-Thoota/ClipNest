@@ -28,6 +28,7 @@ Production build and server (needed for sign-in and sync):
 npm run build     # outputs dist/
 npm run start     # node server.mjs on ${PORT:-3000}
 npm run typecheck # tsc --noEmit
+npm test          # node:test checks for session idle expiry (temp data folder, fake Shuttle auth)
 ```
 
 `npm run dev` serves the UI with hot reload but does not run `server.mjs`, so the `/api/*` endpoints return 404 there. Use the production build and `npm run start` to exercise sign-in and sync locally.
@@ -72,7 +73,7 @@ All JSON endpoints live in `server.mjs`. History is stored per VibhavGPT account
 
 **Sign-in flow and the Shuttle name.** VibhavGPT only accepts its connector flows, so ClipNest reuses the working Shuttle extension flow on the server. The browser opens `https://vibhavgpt.com/connect/decanet?state=shuttle-…&prompt=login`, and VibhavGPT’s consent page names **Shuttle**. The server never receives the user’s VibhavGPT password; it exchanges the completed Shuttle session for the account identity, then immediately logs the Shuttle session out. The macOS app and the site both disclose the Shuttle name on the consent page.
 
-**Token handling.** ClipNest tokens are 32 random bytes, base64url-encoded. Only the SHA-256 hash is stored in the `sessions` table. The app keeps the token locally in `~/Library/Application Support/Clipboard Shelf/account.json` with mode 0600. Each signed-in Mac has its own token. Sessions slide: every authenticated request (account check, sync, clear, sign-out) updates `last_used`, and a token that has gone 30 days without one is deleted and returns `401` with `{ "error": "Session expired. Sign in again." }`. Idle session rows are also deleted when the server starts and when a new sign-in creates a session. Expiry removes only the session, never the account or its history.
+**Token handling.** ClipNest tokens are 32 random bytes, base64url-encoded. Only the SHA-256 hash is stored in the `sessions` table. The app keeps the token locally in `~/Library/Application Support/Clipboard Shelf/account.json` with mode 0600. Each signed-in Mac has its own token. Sessions slide: every authenticated request (account check, sync, and clear) updates `last_used`, and sign-out deletes the session outright. A request with a token that has gone 30 days without activity returns `401` with `{ "error": "Session expired. Sign in again." }` and deletes the token. Idle session rows are also deleted when the server starts and when a new sign-in creates a session. Expiry removes only the session, never the account or its history.
 
 **Product limits** (constants at the top of `server.mjs`, kept in step with `Sources/History.swift` and the site copy):
 
@@ -116,6 +117,8 @@ website/
 │  └─ lib/
 │     ├─ clipboard.ts          Clipboard API copy + execCommand fallback
 │     └─ demoImages.ts         sample PNG clips drawn on canvas from CSS tokens
+├─ test/
+│  └─ session-expiry.test.mjs  node:test checks: 30-day idle expiry, 401 contract, sliding refresh, pruning
 ├─ railway.json                Railway Railpack settings (repo root also has package.json + railway.json)
 ├─ vite.config.ts
 └─ tsconfig.json
