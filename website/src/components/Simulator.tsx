@@ -5,7 +5,7 @@ import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
 } from "react";
-import { Icon } from "./Icon";
+import { BrandMark, Icon } from "./Icon";
 import { copyImageDataUrl, copyText } from "../lib/clipboard";
 import type { CopyResult } from "../lib/clipboard";
 import { getDemoImages } from "../lib/demoImages";
@@ -683,9 +683,7 @@ export function Simulator() {
             onBlur={handlePopoverBlur}
           >
             <div className="shelf-head">
-              <span className="shelf-head-icon" aria-hidden="true">
-                <Icon name="clipboard" className="h-5 w-5" />
-              </span>
+              <BrandMark className="shelf-head-icon" />
               <h3 id="shelf-title" className="shelf-title">
                 Clipboard Shelf
               </h3>

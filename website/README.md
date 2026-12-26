@@ -1,8 +1,8 @@
 # ClipNest website
 
-Single-page product site for [ClipNest](https://github.com/Shourya-Thoota/ClipNest), a local macOS menu-bar clipboard history for text and images. It explains how `Option + V` works, how to build `Clipboard Shelf.app` from source, and what the app stores and asks for. The hero contains a live, working **ClipNest `Option + V` simulator**.
+Single-page product site and optional account/sync server for [ClipNest](https://github.com/Shourya-Thoota/ClipNest), a local-first macOS menu-bar clipboard history for text and images. The site explains `Option + V`, automatic PNG conversion, the macOS 10.15+ universal build, and the optional VibhavGPT account. The hero contains a live, working **ClipNest `Option + V` simulator**.
 
-The site is a static frontend. It has no analytics, cookies, backend, or download buttons, and it does not connect to the real macOS app. All product facts come from the repository's `README.md` and `Sources/main.swift`.
+The frontend is a React + TypeScript + Vite build in `dist/`. `server.mjs` serves it together with a small JSON API for optional sign-in with VibhavGPT and history sync across Macs. The simulator does not call the API: it is a signed-out, local-only demo with sample clips, and it never connects to the real macOS app.
 
 ## Stack
 
@@ -10,54 +10,99 @@ The site is a static frontend. It has no analytics, cookies, backend, or downloa
 - Vite 8
 - Tailwind CSS 4 (theme tokens mapped from CSS custom properties in `src/index.css`)
 - Self-hosted Instrument Sans and Instrument Serif italic (SIL Open Font License; Latin subsets and licence texts in `public/fonts/`)
-- `serve` for the production static server
+- `server.mjs`: Node’s built-in `http` and `node:sqlite` (Node 22.13 or later, no runtime dependencies)
 
-The look is ClipNest's own **midnight stationery desk**: deep plum night, lilac and butter accents, peach rim light, tucked paper notes, rounded glass bars, a violet horizon with a butter rim behind the hero, and large light type with an italic serif hero line.
+The look is ClipNest’s own **midnight stationery desk**: deep plum night, lilac and butter accents, peach rim light, tucked paper notes, rounded glass bars, a violet horizon with a butter rim behind the hero, and large light type with an italic serif hero line. The logo is the ClipNest mark from [vibhavthoota.dev/mac-apps](https://vibhavthoota.dev/mac-apps/): a butter-to-lilac tile with a dark clipboard glyph, saved as `public/clipnest-logo.svg` and used everywhere the brand appears.
 
 ## Run locally
 
 ```bash
 cd website
 npm install
-npm run dev       # http://localhost:3000
+npm run dev       # http://localhost:3000 — Vite dev server, frontend only
 ```
 
-Production build and server:
+Production build and server (needed for sign-in and sync):
 
 ```bash
 npm run build     # outputs dist/
-npm run start     # serve -s dist on ${PORT:-3000}
+npm run start     # node server.mjs on ${PORT:-3000}
 npm run typecheck # tsc --noEmit
 ```
 
+`npm run dev` serves the UI with hot reload but does not run `server.mjs`, so the `/api/*` endpoints return 404 there. Use the production build and `npm run start` to exercise sign-in and sync locally.
+
 ## Railway
 
-The repository is ready for Railway's default Railpack builder. The repo root has a small `package.json` and `package-lock.json` that delegate to `website/`, so Railway can build from the repository root with no dashboard changes. The root `railway.json` and `website/railway.json` both select the `RAILPACK` builder (the old `NIXPACKS` value is retired).
+The repository is ready for Railway’s default Railpack builder. The repo root has a small `package.json` and `package-lock.json` that delegate to `website/`, so Railway can build from the repository root with no dashboard changes. The root `railway.json` and `website/railway.json` both select the `RAILPACK` builder.
 
 1. Create a Railway service from the GitHub repo `Shourya-Thoota/ClipNest`.
 2. Leave **Root Directory** empty (repo root). Setting it to `website` also works.
 3. Leave **Build Command** and **Start Command** on their defaults. If you set them yourself:
    - With root directory at the repo root: build `npm run build`, start `npm run start`.
    - With root directory set to `website`: build `npm ci --include=dev && npm run build`, start `npm run start`.
-4. Add no environment variables. Railway provides `PORT`; `serve` listens on `0.0.0.0:$PORT` (fallback `3000`). Add a public domain under **Settings → Networking** if needed.
+4. **Attach a Railway Volume for synced history.** In the service, add a volume mounted at `/data`. `server.mjs` uses `/data` automatically when that directory exists. If you mount the volume somewhere else, add an environment variable `CLIPNEST_DATA_DIR` with that path. Without a volume the server falls back to `website/.data` inside the container, which is lost on every deploy or restart.
+5. Environment variables: Railway provides `PORT`. Optional overrides:
+   - `CLIPNEST_DATA_DIR` — folder for `clipnest.sqlite` (default: `/data` when it exists, otherwise `website/.data`).
+   - `VIBHAVGPT_AUTH_URL` — VibhavGPT auth service used to start and poll sign-in (default `https://shuttle.vibhavgpt.com`).
+   - `CLIPNEST_PUBLIC_ORIGIN` — origin sent as `Origin` when calling VibhavGPT auth, and the fallback base for parsing request URLs (default `https://clipnest.vibhavgpt.com`).
+6. Add a public domain under **Settings → Networking** if needed. The canonical URL, Open Graph and Twitter tags, and `og:image` URLs in `index.html` point to `https://clipnest.vibhavgpt.com`; update them if the site moves.
 
 What happens:
 
-- With the default repo-root directory, Railpack detects Node from the root `package.json`, runs `npm ci` at the root, then runs the root `build` script. That script installs the site from `website/package-lock.json`, builds with Vite, and writes `website/dist`. The root `start` script serves `website/dist` with `serve`.
-- With Root Directory set to `website`, Railpack detects Node from `website/package.json`, runs `npm ci` and `npm run build` there, then runs `serve -s dist` on `PORT`.
-- `serve -s dist` serves the single page and returns `index.html` for unknown paths. `public/` assets (`favicon.svg`, `og-image.png`, fonts, OFL notices) are copied into `dist/` by Vite.
-- `railway.json` is legacy config-as-code. New Railway services may ignore it; the root `package.json` scripts are enough because Railpack runs them automatically.
+- With the default repo-root directory, Railpack detects Node from the root `package.json` (`engines.node >= 22.13.0`), runs `npm ci` at the root, then runs the root `build` script. That script installs the site from `website/package-lock.json`, builds with Vite, and writes `website/dist`. The root `start` script runs `node server.mjs` in `website/`, which serves `dist/` and the API on `*:$PORT`.
+- With Root Directory set to `website`, Railpack detects Node from `website/package.json`, runs `npm ci` and `npm run build` there, then `npm run start` (`node server.mjs`) on `PORT`.
+- `server.mjs` serves files from `dist/`, returns `index.html` for unknown page paths (SPA fallback), returns a plain 404 for missing files with an extension (for example `/missing-icon.png`), returns JSON `{ "error": "Not found." }` for unknown `/api/*` paths, and returns 503 with a short message when `dist/` is missing.
+- `node:sqlite` is unflagged from Node 22.13.0 and 23.4.0 onward. Both `package.json` files require `>=22.13.0`.
+- `railway.json` is legacy config-as-code. New Railway services may ignore it; the root `package.json` scripts and engines are enough because Railpack runs them automatically.
 
-The canonical URL, Open Graph and Twitter tags, and `og:image` URLs point to `https://clipnest.vibhavgpt.com`. If the site moves to another domain, update those values in `index.html`.
+## Account & sync API
+
+All JSON endpoints live in `server.mjs`. History is stored per VibhavGPT account in `clipnest.sqlite` (WAL mode) inside `CLIPNEST_DATA_DIR`.
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/health` | `{ "ok": true }` |
+| `POST /api/account/start` | Starts sign-in. Calls VibhavGPT auth `POST /api/auth/start` with `{ "extensionId": "clipnest", "verify": false }` and returns `{ state, authUrl }`. Open `authUrl` in the browser. |
+| `GET /api/account/poll?state=…` | Returns `{ "status": "pending" }` while waiting. When VibhavGPT is done it verifies the Shuttle session via `GET /api/sync`, revokes that Shuttle session with `POST /api/auth/logout`, saves the account, creates a ClipNest token, and returns `{ "status": "complete", token, account }`. Completed results are cached briefly so repeat polls return the same token. |
+| `GET /api/account/me` | With `Authorization: Bearer <token>`, returns `{ account }`. |
+| `POST /api/account/signout` | With the bearer token, deletes that session (`{ "ok": true }`). The Mac app sends pending clears and deletes first and keeps the token until this call succeeds or returns 401. |
+| `POST /api/history/sync` | With the bearer token and `{ since, clips, deleted }`, applies uploads and deletions, returns `{ revision, reset, clearedAt, clips, deleted, limits }`. |
+| `DELETE /api/history` | With the bearer token, clears the account’s cloud history and returns the same shape with an empty clip list and a new `clearedAt` timestamp. |
+
+**Sign-in flow and the Shuttle name.** VibhavGPT only accepts its connector flows, so ClipNest reuses the working Shuttle extension flow on the server. The browser opens `https://vibhavgpt.com/connect/decanet?state=shuttle-…&prompt=login`, and VibhavGPT’s consent page names **Shuttle**. The server never receives the user’s VibhavGPT password; it exchanges the completed Shuttle session for the account identity, then immediately logs the Shuttle session out. The macOS app and the site both disclose the Shuttle name on the consent page.
+
+**Token handling.** ClipNest tokens are 32 random bytes, base64url-encoded. Only the SHA-256 hash is stored in the `sessions` table. The app keeps the token locally in `~/Library/Application Support/Clipboard Shelf/account.json` with mode 0600.
+
+**Product limits** (constants at the top of `server.mjs`, kept in step with `Sources/History.swift` and the site copy):
+
+| Limit | Value |
+| --- | --- |
+| Clips per account | 500 (oldest clips beyond the cap are dropped from the server) |
+| Stored bytes per account | 200 MB |
+| Request body | 16 MB |
+| Text per clip | 1 MB |
+| Image per clip | 10 MB (PNG, stored as a BLOB; sent as base64) |
+| Clips / deletions per request | 600 each |
+| Deletion tombstones | 30 days |
+| Sign-in attempt lifetime | 10 minutes |
+
+**Sync rules.** Each account has a monotonically increasing revision. Clients send `since` (their last seen revision), any clips they have not uploaded yet (`{ id, text, date, image }`, `date` in epoch milliseconds), and pending deletions (`{ id, at }`). They receive clips and deletions newer than `since`, plus `clearedAt` when the account’s history was cleared. IDs are clip UUIDs, so retries are idempotent. A deletion removes any stored clip with that ID, records a tombstone so an old device cannot re-upload it, and is returned to other devices. Clearing history bumps the revision and sets `clearedAt`; clips dated at or before `clearedAt` are ignored and removed. If a client’s `since` is ahead of the server (for example after a database reset), the response sets `reset: true` and returns the full current state; the app then uploads its local clips again. The server stores clipboard history unencrypted.
+
+**Sign-out and timing on the Mac.** Signing out flushes pending clears and deletes, calls `POST /api/account/signout`, and only then deletes `account.json`. If a step fails, the app stays signed in and shows the error, so queued clears and deletes are never dropped. A copy uploads within a second or two on the Mac where it was made; other signed-in Macs receive it on their next sync, every 30 seconds or when the shelf opens.
 
 ## Structure
 
 ```
 website/
-├─ index.html                  meta, canonical URL, OG/Twitter tags, noscript fallback
+├─ index.html                  meta, canonical URL, OG/Twitter tags, favicon links, noscript fallback
+├─ server.mjs                  static server + account and history sync API (node:sqlite)
 ├─ public/
-│  ├─ favicon.svg              inline SVG clipboard mark (plum ground + butter-to-lilac gradient)
-│  ├─ og-image.png             1200×630 dark share image
+│  ├─ clipnest-logo.svg        canonical ClipNest logo: butter-to-lilac tile + dark clipboard glyph
+│  ├─ favicon.svg              same artwork as the logo
+│  ├─ favicon-32.png           32px PNG fallback generated from the logo
+│  ├─ apple-touch-icon.png     180px dark tile with the logo
+│  ├─ og-image.png             1200×630 share image with the logo and current copy
 │  └─ fonts/                   Instrument Sans + Instrument Serif italic woff2 (Latin subsets) and OFL licence texts
 ├─ src/
 │  ├─ App.tsx                  page sections, copy, links, required commands
@@ -66,21 +111,25 @@ website/
 │  ├─ components/
 │  │  ├─ Simulator.tsx         live clip-on-demand shelf demo
 │  │  ├─ CodeBlock.tsx         terminal block with copy button and failure notice
-│  │  └─ Icon.tsx              inline SVG icon set
+│  │  └─ Icon.tsx              inline SVG icon set and BrandMark (uses /clipnest-logo.svg)
 │  └─ lib/
 │     ├─ clipboard.ts          Clipboard API copy + execCommand fallback
 │     └─ demoImages.ts         sample PNG clips drawn on canvas from CSS tokens
-├─ railway.json                Railway Railpack settings (repo root also has deployment package.json + railway.json)
+├─ railway.json                Railway Railpack settings (repo root also has package.json + railway.json)
 ├─ vite.config.ts
 └─ tsconfig.json
 ```
 
+Related files outside `website/`: `Sources/main.swift`, `Sources/History.swift`, `Sources/ContentView.swift`, `build.sh`, `Resources/AppIcon.icns`, and `Resources/AppIcon-1024.png`.
+
 ## Editing
 
-- **Copy and facts** live in `src/App.tsx` as plain JSX and constants (`GITHUB_URL`, `BUILD_COMMANDS`, `RESET_TCC_COMMAND`, `SELFTEST_COMMAND`, …). Keep product claims tied to the macOS app's source or README.
-- **Simulator behavior** lives in `src/components/Simulator.tsx`. The demo mirrors `Sources/main.swift`: limits `10 / 25 / 50 / 100 / 250 / 500` (default 100), search that matches image clips when you type `Image`, paste, copy-only, delete, clear history with confirmation, and Reset demo. Sample clips are fake and the destination field only exists on the page.
-- **Design tokens** live at the top of `src/index.css` (deep plum night, lilac, butter, peach, ink, glass, and line tokens) and are mapped for Tailwind through `@theme inline`. Components use `var(--token)`, `color-mix()` with tokens, or Tailwind theme utilities. Do not add raw hex or rgb values to `.tsx` or `.ts` files. The only intentional raw colour outside `index.css` is the artwork in `public/favicon.svg`, the raster `public/og-image.png`, `<meta name="theme-color" content="#0f0b1e">`, and the `<noscript>` fallback in `index.html`. Fonts are local woff2 files in `public/fonts/`.
-- **Share image**: `public/og-image.png` is 1200×630. Replace it with another 1200×630 PNG if the hero copy changes.
+- **Copy and facts** live in `src/App.tsx` as plain JSX and constants (`GITHUB_URL`, `BUILD_COMMANDS`, `RESET_TCC_COMMAND`, `SELFTEST_COMMAND`, …). Keep product claims tied to the macOS app’s source, the root `README.md`, and `server.mjs` limits. The account section must only promise the two account benefits: previous history and sync across Macs.
+- **Logo**: `public/clipnest-logo.svg` is the single source for the site mark (`BrandMark` renders it as an image), `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.png`, and the Mac app’s `Resources/AppIcon.icns` / `Resources/AppIcon-1024.png`. If the logo changes, regenerate those assets from the new SVG.
+- **Simulator behavior** lives in `src/components/Simulator.tsx`. The demo mirrors the signed-out shelf in `Sources/ContentView.swift`: limits `10 / 25 / 50 / 100 / 250 / 500` (default 100), search that matches image clips when you type `Image`, paste, copy-only, delete, clear history with confirmation, and Reset demo. Sample clips are fake and the destination field only exists on the page. The simulator does not include account or sync screens.
+- **Design tokens** live at the top of `src/index.css` (deep plum night, lilac, butter, peach, ink, glass, and line tokens) and are mapped for Tailwind through `@theme inline`. Components use `var(--token)`, `color-mix()` with tokens, or Tailwind theme utilities. Do not add raw hex or rgb values to `.tsx` or `.ts` files. Intentional raw colour outside `index.css` is limited to the artwork in `public/clipnest-logo.svg` and `public/favicon.svg`, the raster PNGs in `public/`, `<meta name="theme-color" content="#0f0b1e">`, and the `<noscript>` fallback in `index.html`. Fonts are local woff2 files in `public/fonts/`.
+- **Share image**: `public/og-image.png` is 1200×630 and shows the logo, headline, and current chips (macOS 10.15+ universal, PNG conversion, optional VibhavGPT sync). Replace it with another 1200×630 PNG if that copy changes.
+- **Server**: `server.mjs` reads `PORT`, `CLIPNEST_DATA_DIR`, `VIBHAVGPT_AUTH_URL`, and `CLIPNEST_PUBLIC_ORIGIN` only. Keep the limits in step with `Sources/History.swift` and the copy in `App.tsx`. `.data/` is gitignored.
 
 See [DIRECTION.md](DIRECTION.md) for the design direction, token rationale, worst-case contrast matrix, and the acceptance record of verified checks and known limits.
 
@@ -90,3 +139,13 @@ See [DIRECTION.md](DIRECTION.md) for the design direction, token rationale, wors
 - `Escape` closes the shelf from anywhere while it is open (it cancels a clear confirmation first) and returns focus to the control that opened it, without scrolling the page. Clicking outside closes it without stealing focus; tabbing past the last control closes it and continues to the next page element.
 - Copy actions use the async Clipboard API. If the browser blocks it, the UI shows an inline message and keeps focus in place; text copies fall back to `execCommand("copy")` where available. For images, the demo copies a PNG `ClipboardItem` when the browser supports it.
 - The simulator never reads your real clipboard history; copy buttons write to your real clipboard, like any copy button on a web page.
+
+## Known limits
+
+- Browser checks for this update ran in cloud Chromium only (desktop and mobile widths); Firefox, Safari, VoiceOver, and real macOS were not tested here.
+- Fonts are Latin subsets; other scripts fall back to system fonts.
+- Axe marks gradient and translucent-surface text as incomplete; the computed contrast matrix in `DIRECTION.md` covers the token pairs and worst-case composites used.
+- The live simulator stores its state in memory only and resets on reload.
+- Sign-in and sync were tested in `server.mjs` against a fake VibhavGPT/Shuttle auth server, not real VibhavGPT accounts. VibhavGPT’s consent page names Shuttle, and the real browser sign-in round trip has not been exercised here.
+- The live Railway deployment and its volume were not checked from this environment. The root build and start commands were tested locally, and the server was checked on `PORT=3000` with a local data directory.
+- External share-card rendering was not re-verified after regenerating `og-image.png`.

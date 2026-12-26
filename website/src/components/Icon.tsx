@@ -126,8 +126,14 @@ export function Icon({ name, className = "h-5 w-5" }: IconProps) {
 
 export function BrandMark({ className = "" }: { className?: string }) {
   return (
-    <span className={`brand-mark${className ? ` ${className}` : ""}`} aria-hidden="true">
-      <Icon name="clipboard" className="brand-mark-glyph" />
-    </span>
+    <img
+      src="/clipnest-logo.svg"
+      alt=""
+      width={64}
+      height={64}
+      className={`brand-mark${className ? ` ${className}` : ""}`}
+      aria-hidden="true"
+      draggable={false}
+    />
   );
 }

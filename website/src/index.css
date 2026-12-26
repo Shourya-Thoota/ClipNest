@@ -248,24 +248,15 @@
   }
 
   /* Brand mark ------------------------------------------------------------ */
+  /* The ClipNest logo from vibhavthoota.dev: butter-to-lilac tile with a dark clipboard glyph. */
   .brand-mark {
-    display: inline-flex;
+    display: block;
     flex: none;
-    align-items: center;
-    justify-content: center;
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 0.55rem;
-    background: linear-gradient(145deg, var(--butter) 0%, var(--accent) 52%, var(--accent-deep) 100%);
-    color: var(--ink-inverse);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.45),
-      0 4px 14px -3px color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-
-  .brand-mark-glyph {
-    width: 68%;
-    height: 68%;
+    box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--accent) 55%, transparent);
+    user-select: none;
   }
 
   .brand-mark-sm {
@@ -1439,15 +1430,10 @@
 
   .shelf-head-icon {
     flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     width: 2rem;
     height: 2rem;
     border-radius: 0.6rem;
-    background: linear-gradient(145deg, var(--butter) 0%, var(--accent) 52%, var(--accent-deep) 100%);
-    color: var(--ink-inverse);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--accent) 55%, transparent);
   }
 
   .shelf-title {
@@ -1852,6 +1838,10 @@
     background: radial-gradient(ellipse 52% 48% at 90% 35%, color-mix(in srgb, var(--butter) 6%, transparent), transparent 70%);
   }
 
+  #account {
+    background: radial-gradient(ellipse 50% 52% at 12% 22%, color-mix(in srgb, var(--butter) 7%, transparent), transparent 70%);
+  }
+
   #privacy {
     background: radial-gradient(ellipse 60% 50% at 12% 15%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
   }
@@ -2037,6 +2027,250 @@
   .local-link:hover {
     color: var(--butter-ink);
     text-decoration-color: currentColor;
+  }
+
+  .local-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+  }
+
+  /* Account --------------------------------------------------------------- */
+  .account-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 60rem) {
+    .account-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.25rem;
+    }
+  }
+
+  .account-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .account-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .account-logo {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.9rem;
+    box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+
+  .account-brand-copy {
+    min-width: 0;
+  }
+
+  .account-kicker {
+    font-family: var(--type-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .account-brand-name {
+    margin-top: 0.15rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .account-pill {
+    flex: none;
+    margin-left: auto;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--butter) 45%, transparent);
+    border-radius: var(--shape-pill);
+    background: color-mix(in srgb, var(--butter) 12%, transparent);
+    color: var(--butter);
+    font-family: var(--type-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 24rem) {
+    .account-brand {
+      flex-wrap: wrap;
+    }
+
+    .account-pill {
+      margin-left: 0;
+    }
+  }
+
+  .account-card-title {
+    font-size: clamp(1.35rem, 0.4vw + 1.25rem, 1.6rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .account-benefits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .account-benefits li {
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+    column-gap: 0.85rem;
+    align-items: start;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .account-benefits li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .account-benefits li:last-child {
+    padding-bottom: 0;
+  }
+
+  .account-benefit-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 9px;
+    background: var(--butter);
+    color: var(--butter-ink);
+    font-family: var(--type-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transform: rotate(-3deg);
+  }
+
+  .account-benefit-title {
+    font-size: 1.08rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .account-benefits p {
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .account-only-note {
+    padding: 0.85rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .account-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-2) 80%, transparent),
+      color-mix(in srgb, var(--surface) 88%, transparent)
+    );
+  }
+
+  .account-details-title {
+    font-family: var(--type-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.85rem;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .account-facts {
+    margin: 0;
+  }
+
+  .account-facts > div {
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .account-facts > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .account-facts > div:last-child {
+    padding-bottom: 0;
+  }
+
+  .account-facts dt {
+    font-family: var(--type-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .account-facts dd {
+    margin-top: 0.3rem;
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+
+  .account-facts strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .account-details-note {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
   }
 
   /* How to use ------------------------------------------------------------ */
@@ -2426,6 +2660,11 @@
     font-size: 0.94rem;
     line-height: 1.55;
     color: var(--ink-soft);
+  }
+
+  .privacy-warning strong {
+    font-weight: 600;
+    color: var(--ink);
   }
 
   .limit-list {
