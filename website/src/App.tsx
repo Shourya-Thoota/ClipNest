@@ -45,6 +45,7 @@ const pasteboardMarkers = [
 const navItems = [
   { href: "#how-to-use", label: "How to Use" },
   { href: "#install", label: "Install" },
+  { href: "#account", label: "Account" },
   { href: "#privacy", label: "Privacy" },
   { href: "#status", label: "Status" },
 ];
@@ -52,7 +53,7 @@ const navItems = [
 const showcaseTabs = [
   { href: "#capabilities", label: "Shelf", note: "Text, images, PNG conversion" },
   { href: "#how-to-use", label: "Shortcut", note: "Option + V from any app" },
-  { href: "#privacy", label: "Private", note: "No network features" },
+  { href: "#privacy", label: "Private", note: "Local first, sync optional" },
   { href: "#status", label: "Status", note: "Source only, early build" },
 ];
 
@@ -111,7 +112,7 @@ export function App() {
           className={`nav-pill ${menuOpen ? "is-open" : ""}`}
         >
           <a href="#top" className="brand" onClick={closeMenu}>
-            <BrandMark className="brand-mark" />
+            <BrandMark />
             <span>ClipNest</span>
           </a>
 
@@ -193,14 +194,16 @@ export function App() {
                   </a>
                 </div>
                 <p className="hero-status">
-                  Early native Swift/AppKit &amp; SwiftUI app · Built as Clipboard Shelf.app · Built
-                  on macOS 27.2 · MIT License.
+                  Early native Swift/AppKit &amp; SwiftUI app · Built as Clipboard Shelf.app ·
+                  macOS 10.15 Catalina or later · Universal for Intel &amp; Apple silicon · MIT
+                  License.
                 </p>
               </div>
 
               <p className="hero-sub">
-                Copy something. Copy something else. Find both again. A tiny, local macOS menu-bar
-                clipboard history for text and images—built in Swift, with zero network features.
+                Copy something. Copy something else. Find both again. A tiny macOS menu-bar
+                clipboard history for text and images—built in Swift, with automatic PNG conversion
+                and an optional VibhavGPT account for synced history across your Macs.
               </p>
             </div>
           </div>
@@ -223,7 +226,7 @@ export function App() {
             <div className="showcase-frame">
               <div className="showcase-bar">
                 <div className="showcase-bar-brand">
-                  <BrandMark className="brand-mark brand-mark-sm" />
+                  <BrandMark className="brand-mark-sm" />
                   <span className="showcase-bar-title">Clipboard Shelf</span>
                   <span className="showcase-demo-pill">Demo</span>
                 </div>
@@ -234,8 +237,8 @@ export function App() {
               </div>
             </div>
             <p className="demo-caption">
-              Sample clips only. The demo never reads your real clipboard; its copy buttons write to
-              it.
+              Sample clips only, signed out. The demo never reads your real clipboard; its copy
+              buttons write to it.
             </p>
           </div>
         </section>
@@ -250,7 +253,7 @@ export function App() {
               <p className="section-lead">
                 ClipNest lives in your menu bar and keeps a searchable shelf of recent text and
                 images, converting every copied image to PNG. Here is what it keeps, and how you
-                get it back.
+                get it back. No account needed.
               </p>
             </div>
 
@@ -271,19 +274,26 @@ export function App() {
 
             <div className="local-band">
               <div className="local-band-copy">
-                <p className="local-kicker">05 · Local</p>
+                <p className="local-kicker">05 · Local first</p>
                 <h3 className="local-title">
-                  100% <span className="serif-accent">Local</span>
+                  Yours <span className="serif-accent">by default.</span>
                 </h3>
                 <p className="local-text">
-                  ClipNest has no network feature. No account, no sync, no upload. Text and images
-                  stay on your Mac, in an unencrypted history file you can inspect and delete.
+                  Out of the box, ClipNest needs no account and no network. Text and images stay on
+                  your Mac, in an unencrypted history file you can inspect and delete. Sync is an
+                  optional extra you turn on by signing in with VibhavGPT.
                 </p>
               </div>
-              <a className="local-link" href="#privacy">
-                Read the privacy notes
-                <Icon name="arrowDown" className="h-4 w-4" />
-              </a>
+              <div className="local-links">
+                <a className="local-link" href="#account">
+                  How accounts work
+                  <Icon name="arrowDown" className="h-4 w-4" />
+                </a>
+                <a className="local-link" href="#privacy">
+                  Read the privacy notes
+                  <Icon name="arrowDown" className="h-4 w-4" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -296,11 +306,11 @@ export function App() {
           <div className="page-shell">
             <div className="split-head">
               <h2 id="how-title" className="section-title">
-                Six actions, one shortcut to remember.
+                Seven actions, one shortcut to remember.
               </h2>
               <p className="section-lead">
                 Open the shelf with the same keys from any app. Everything else is one click inside
-                the shelf.
+                the shelf; an account is optional.
               </p>
             </div>
 
@@ -319,7 +329,7 @@ export function App() {
                       <th scope="row">Open your history</th>
                       <td>
                         Press <kbd className="kbd">Option</kbd> + <kbd className="kbd">V</kbd>, or
-                        click 📋 in the menu bar.
+                        click the clipboard icon in the menu bar.
                       </td>
                     </tr>
                     <tr>
@@ -331,6 +341,14 @@ export function App() {
                       <td>
                         Click the overlapping-squares button beside the item, then use{" "}
                         <kbd className="kbd">Command</kbd> + <kbd className="kbd">V</kbd>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Keep history across Macs</th>
+                      <td>
+                        Optional. Click the person button in the shelf header and choose Sign in
+                        with VibhavGPT, then finish in your browser. Every feature still works
+                        without an account.
                       </td>
                     </tr>
                     <tr>
@@ -346,7 +364,10 @@ export function App() {
                     </tr>
                     <tr>
                       <th scope="row">Change limit / clear</th>
-                      <td>Open the gear menu.</td>
+                      <td>
+                        Click the gear button for Settings. Account and sync live behind the person
+                        button.
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -364,6 +385,113 @@ export function App() {
           </div>
         </section>
 
+        <section id="account" className="section" aria-labelledby="account-title">
+          <div className="page-shell">
+            <div className="split-head">
+              <h2 id="account-title" className="section-title">
+                Optional, <span className="serif-accent">never required.</span>
+              </h2>
+              <p className="section-lead">
+                Sign in with VibhavGPT only if you want your clipboard history to last longer and
+                follow you to another Mac. Every feature works signed out.
+              </p>
+            </div>
+
+            <div className="account-grid">
+              <div className="account-card">
+                <div className="account-brand">
+                  <BrandMark className="account-logo" />
+                  <div className="account-brand-copy">
+                    <p className="account-kicker">Account · VibhavGPT</p>
+                    <p className="account-brand-name">Clipboard Shelf</p>
+                  </div>
+                  <span className="account-pill">Optional</span>
+                </div>
+
+                <h3 className="account-card-title">What an account adds</h3>
+
+                <ul className="account-benefits">
+                  <li>
+                    <span className="account-benefit-num" aria-hidden="true">
+                      01
+                    </span>
+                    <div>
+                      <h4 className="account-benefit-title">Previous history</h4>
+                      <p>
+                        Your clips are kept in your account, so a new Mac or a fresh build starts
+                        with your history already there. Clips that aged out of a smaller local
+                        limit come back when you raise the limit.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span className="account-benefit-num" aria-hidden="true">
+                      02
+                    </span>
+                    <div>
+                      <h4 className="account-benefit-title">Seamless history across Macs</h4>
+                      <p>
+                        Copy on one Mac, open ClipNest on another signed-in Mac, and it is there.
+                        The Mac where you copied sends it within a second or two; other Macs check
+                        every 30 seconds and whenever you open ClipNest.
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+
+                <p className="account-only-note">
+                  That is the whole benefit: history, and history on your other Macs. Nothing else
+                  about the app changes.
+                </p>
+              </div>
+
+              <div className="account-details">
+                <h3 className="account-details-title">The fine print</h3>
+                <dl className="account-facts">
+                  <div>
+                    <dt>Signing in</dt>
+                    <dd>
+                      Opens VibhavGPT in your browser. VibhavGPT’s consent page names the{" "}
+                      <strong>Shuttle</strong> app; that is expected, because ClipNest uses the same
+                      VibhavGPT sign-in. Your VibhavGPT password never touches ClipNest.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>What syncs</dt>
+                    <dd>
+                      Clipboard text, images, deletions, and clears, through{" "}
+                      <code className="inline-code">clipnest.vibhavgpt.com</code>. The server keeps
+                      up to 500 clips and 200 MB per account. Clips you delete or clear are removed
+                      from it too.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>On your Mac</dt>
+                    <dd>
+                      The sign-in token lives in a separate file,{" "}
+                      <code className="inline-code">account.json</code>, beside your history and
+                      readable only by your user.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Clearing &amp; signing out</dt>
+                    <dd>
+                      Clearing history while signed in also clears the synced copy; if the server
+                      is unreachable, ClipNest keeps retrying while you stay signed in. Signing out
+                      first sends any pending clears and deletes, then revokes the token, stops
+                      syncing, and leaves your local history where it is.
+                    </dd>
+                  </div>
+                </dl>
+                <p className="account-details-note">
+                  Sync is a convenience, not a backup to rely on alone: the service is early and
+                  self-hosted, and clips you delete or clear are deleted from it too.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section
           id="install"
           className="section section--roomy"
@@ -375,8 +503,9 @@ export function App() {
                 Build it in Terminal, <span className="serif-accent">four steps.</span>
               </h2>
               <p className="section-lead">
-                There is no prebuilt download yet. The repository builds a local app bundle on your
-                Mac with one script. You need Xcode or Apple’s Command Line Tools.
+                There is no prebuilt download yet. The repository builds a universal app bundle on
+                your Mac with one script: Intel Macs on macOS 10.15 Catalina or later, Apple silicon
+                Macs on macOS 11 or later. You need Xcode or Apple’s Command Line Tools.
               </p>
             </div>
 
@@ -426,9 +555,11 @@ export function App() {
                     </p>
                     <CodeBlock label="Terminal · Build and launch" code={BUILD_COMMANDS} />
                     <p className="step-text step-note">
-                      The script compiles the Swift source, writes{" "}
-                      <code className="inline-code">build/Clipboard Shelf.app</code>, and signs it
-                      locally.
+                      The script compiles the Swift source for Intel and Apple silicon into one
+                      universal app, writes{" "}
+                      <code className="inline-code">build/Clipboard Shelf.app</code> with the
+                      ClipNest logo as its icon, and signs it locally. If an older toolchain cannot
+                      build the Apple silicon slice, it still builds the Intel app and says so.
                     </p>
                   </div>
                 </li>
@@ -440,7 +571,7 @@ export function App() {
                   <div className="step-body">
                     <h3 className="step-title">Find it in the menu bar.</h3>
                     <p className="step-text">
-                      Look for 📋 in your menu bar. Copy something, then press{" "}
+                      Look for the clipboard icon in your menu bar. Copy something, then press{" "}
                       <kbd className="kbd">Option</kbd> + <kbd className="kbd">V</kbd>.
                     </p>
                   </div>
@@ -454,7 +585,10 @@ export function App() {
                 <dl className="notes-list">
                   <div>
                     <dt>Toolchain</dt>
-                    <dd>Requires Xcode or Apple Command Line Tools.</dd>
+                    <dd>
+                      Requires Xcode or Apple Command Line Tools. Xcode 12 or later builds both
+                      architectures; older toolchains build Intel only.
+                    </dd>
                   </div>
                   <div>
                     <dt>Signing</dt>
@@ -467,13 +601,21 @@ export function App() {
                     <dt>Login Items</dt>
                     <dd>
                       Keep ClipNest running to collect clipboard changes. Add it to{" "}
-                      <span className="ui-path">System Settings → General → Login Items</span> to
-                      start it with your Mac.
+                      <span className="ui-path">System Settings → General → Login Items</span>{" "}
+                      (Login Items under Users &amp; Groups in older macOS) to start it with your
+                      Mac.
                     </dd>
                   </div>
                   <div>
                     <dt>macOS version</dt>
-                    <dd>Built on macOS 27.2. Other versions are unverified.</dd>
+                    <dd>macOS 10.15 Catalina or later, Intel and Apple silicon. Earlier versions are not supported.</dd>
+                  </div>
+                  <div>
+                    <dt>Account</dt>
+                    <dd>
+                      Optional VibhavGPT sign-in for previous history and sync across Macs. The app
+                      is fully local until you sign in.
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -488,9 +630,9 @@ export function App() {
                 Local by design. <span className="serif-accent">Read the fine print.</span>
               </h2>
               <p className="section-lead">
-                ClipNest keeps history on your Mac and has no network feature. It still asks macOS
-                for one permission, and it still writes a plain file to disk. Here is what that
-                means.
+                ClipNest keeps history on your Mac and needs no account. If you choose to sign in
+                with VibhavGPT, it also syncs your history between your Macs. Either way, it asks
+                macOS for one permission and writes a plain file to disk. Here is what that means.
               </p>
             </div>
 
@@ -577,6 +719,54 @@ export function App() {
                   <span className="privacy-num" aria-hidden="true">
                     03
                   </span>
+                  <h3 className="privacy-title">Optional account &amp; sync</h3>
+                </div>
+                <div className="privacy-content">
+                  <p>
+                    Accounts are optional. Until you sign in from the shelf’s person button,
+                    ClipNest never contacts the network and nothing leaves your Mac.
+                  </p>
+                  <p>
+                    Sign-in opens VibhavGPT in your browser. ClipNest never sees your VibhavGPT
+                    password. After you approve access, it keeps its own sync token at{" "}
+                    <code className="inline-code">
+                      ~/Library/Application Support/Clipboard Shelf/account.json
+                    </code>
+                    , readable only by your user.
+                  </p>
+                  <p>
+                    While signed in, clipboard text, images, deletions, and clears sync through{" "}
+                    <code className="inline-code">clipnest.vibhavgpt.com</code> and are stored on
+                    that server for your VibhavGPT account. The server keeps up to 500 clips and
+                    200 MB per account, accepts clips up to 1 MB of text or 10 MB per image, and
+                    limits each sync request to 16 MB.
+                  </p>
+                  <p>
+                    Raising the history limit pulls older synced clips back. Clearing history while
+                    signed in clears the synced copy too; if the connection drops, ClipNest keeps
+                    the clear pending and retries while you stay signed in. Signing out first
+                    finishes any pending clears or deletes so they are not lost, then revokes the
+                    token, stops syncing, and leaves local history on this Mac. Deleted and cleared
+                    clips are not kept as a recovery archive, and the sync service is an early
+                    convenience, not an independent backup.
+                  </p>
+                  <div className="privacy-warning">
+                    <Icon name="info" className="h-5 w-5" />
+                    <p>
+                      <strong>Why does the consent page say Shuttle?</strong> VibhavGPT’s approval
+                      page for ClipNest reuses the Shuttle app’s sign-in, so the screen names
+                      Shuttle. It is the same VibhavGPT account, and ClipNest only receives the
+                      account identity it needs to store your history.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="privacy-block">
+                <div className="privacy-head">
+                  <span className="privacy-num" aria-hidden="true">
+                    04
+                  </span>
                   <h3 className="privacy-title">Format &amp; polling limits</h3>
                 </div>
                 <div className="privacy-content">
@@ -588,8 +778,8 @@ export function App() {
                     <div className="limit-row">
                       <dt>Images</dt>
                       <dd>
-                        Up to 10 MB before conversion. Saved as PNG; some apps may not accept that
-                        format.
+                        Up to 10 MB before conversion. Saved and synced as PNG; some apps may not
+                        accept that format.
                       </dd>
                     </div>
                     <div className="limit-row">
@@ -624,8 +814,8 @@ export function App() {
                 An early build, <span className="serif-accent">tested in the open.</span>
               </h2>
               <p className="section-lead">
-                ClipNest is an early native Swift/AppKit and SwiftUI app built on macOS 27.2. Other
-                macOS versions are unverified.
+                ClipNest is an early native Swift/AppKit and SwiftUI app. The build script targets
+                macOS 10.15 Catalina and later as a universal app for Intel and Apple silicon.
               </p>
             </div>
 
@@ -633,11 +823,24 @@ export function App() {
               <dl className="status-facts">
                 <div>
                   <dt>Platform</dt>
-                  <dd>macOS 27.2. Other versions are unverified.</dd>
+                  <dd>
+                    macOS 10.15 Catalina or later. Universal for Intel and Apple silicon (Apple
+                    silicon needs macOS 11+).
+                  </dd>
                 </div>
                 <div>
                   <dt>Bundle</dt>
-                  <dd>Clipboard Shelf.app, locally signed and not notarized.</dd>
+                  <dd>
+                    Clipboard Shelf.app, locally signed, not notarized, with the ClipNest logo as
+                    its app icon.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Account</dt>
+                  <dd>
+                    Optional VibhavGPT sign-in for previous history and sync across Macs. No
+                    feature requires it.
+                  </dd>
                 </div>
                 <div>
                   <dt>Distribution</dt>
@@ -652,9 +855,15 @@ export function App() {
               <div className="selftest">
                 <h3 className="selftest-title">Self-test</h3>
                 <p className="step-text">
-                  Run this while ClipNest is closed. It checks deduplication, ordering, limits,
-                  persistence, deletion, clear, and image persistence with a temporary history
-                  file. It resets your saved history limit to its default.
+                  Run this while ClipNest is closed. With a temporary history file it checks
+                  deduplication, ordering, limits, persistence, deletion, clear, and image
+                  persistence, then checks offline sync merging with tombstones, a clear cutoff,
+                  and a limit. It first prints{" "}
+                  <code className="inline-code">
+                    PASS: sync merge, tombstones, clear cutoff, and limit
+                  </code>
+                  , then the final line below, and it resets your saved history limit to its
+                  default.
                 </p>
                 <CodeBlock label="Terminal · Self-test (app closed)" code={SELFTEST_COMMAND} />
                 <p className="selftest-pass">
@@ -668,8 +877,11 @@ export function App() {
                   <h4 className="mini-title">Verification notes from the repository</h4>
                   <p>
                     Automatic pasting has worked on the original Mac after fixing a stale
-                    Accessibility grant. Global shortcut and image pasting have not yet been
-                    independently verified end to end across apps or macOS versions.
+                    Accessibility grant. The macOS 10.15+ target, universal build, VibhavGPT
+                    sign-in, and cross-Mac sync have not yet been verified end to end; run the
+                    self-test after building and try sign-in on two Macs. Global shortcut and image
+                    pasting have also not been independently verified across apps or macOS
+                    versions.
                   </p>
                 </div>
               </div>
@@ -683,8 +895,9 @@ export function App() {
               Build it locally. <span className="closing-serif">Keep it yours.</span>
             </h2>
             <p className="closing-lead">
-              ClipNest is MIT-licensed, built in Swift, and stores history on your Mac. Clone the
-              repository and build Clipboard Shelf.app in Terminal.
+              ClipNest is MIT-licensed, built in Swift, and local by default. Add an account only if
+              you want your history on more than one Mac. Clone the repository and build Clipboard
+              Shelf.app in Terminal.
             </p>
             <div className="closing-actions">
               <a
