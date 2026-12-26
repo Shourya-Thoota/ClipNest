@@ -120,7 +120,7 @@ website/
 └─ tsconfig.json
 ```
 
-Related files outside `website/`: `Sources/main.swift`, `Sources/History.swift`, `Sources/ContentView.swift`, `build.sh`, `Resources/AppIcon.icns`, and `Resources/AppIcon-1024.png`.
+Related files outside `website/`: `Sources/main.swift`, `Sources/History.swift`, `Sources/ContentView.swift`, `build.sh`, `Resources/AppIcon.icns`, `Resources/AppIcon-1024.png`, and `.github/workflows/macos-app.yml` (macOS CI build and self-test).
 
 ## Editing
 
@@ -147,5 +147,6 @@ See [DIRECTION.md](DIRECTION.md) for the design direction, token rationale, wors
 - Axe marks gradient and translucent-surface text as incomplete; the computed contrast matrix in `DIRECTION.md` covers the token pairs and worst-case composites used.
 - The live simulator stores its state in memory only and resets on reload.
 - Sign-in and sync were tested in `server.mjs` against a fake VibhavGPT/Shuttle auth server, not real VibhavGPT accounts. VibhavGPT’s consent page names Shuttle, and the real browser sign-in round trip has not been exercised here.
+- The macOS app builds and passes `--self-test` in GitHub Actions (`.github/workflows/macos-app.yml`, `macos-15` with Xcode 16.4). The windowed app was not launched here, and it was not run on macOS 10.15 or 11.
 - The live Railway deployment and its volume were not checked from this environment. The root build and start commands were tested locally, and the server was checked on `PORT=3000` with a local data directory.
 - External share-card rendering was not re-verified after regenerating `og-image.png`.

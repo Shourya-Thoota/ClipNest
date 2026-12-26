@@ -124,7 +124,7 @@ Run it while the app is closed. It uses a temporary history folder and resets th
 
 The job uses the `macos-15` runner, which comes with Xcode 16.4. That toolchain still allows the macOS 10.15 deployment target; Xcode 27 and later require macOS 12 or later, so the workflow does not use `macos-latest` or `xcode-27`. The job fails if either the Intel (`x86_64`) or Apple silicon (`arm64`) slice is missing, if `LSMinimumSystemVersion` is not `10.15`, or if either expected `PASS:` line is missing from the self-test output.
 
-**Verification notes:** automatic pasting has worked on the original Mac after fixing a stale Accessibility grant. The macOS 10.15+ compatibility rewrite, universal build script, drawn icon set, VibhavGPT sign-in, and sync client were added in December 2026 and have not yet been compiled or tested on a Mac in the repository; build with `./build.sh` and run the self-test first. Global shortcut and image pasting haven’t been independently verified end to end across apps or macOS versions, and cross-Mac sync hasn’t been tested against real VibhavGPT accounts yet.
+**Verification notes:** automatic pasting has worked on the original Mac after fixing a stale Accessibility grant. The macOS 10.15+ compatibility rewrite, universal build script, drawn icon set, VibhavGPT sign-in, and sync client were added in December 2026. The GitHub Actions workflow compiles both slices on macOS 15 with Xcode 16.4 and the self-test passes there; the rebuilt app has not yet been launched on a Mac, and it has not been run on macOS 10.15 or 11. Global shortcut and image pasting haven’t been independently verified end to end across apps or macOS versions, and cross-Mac sync hasn’t been tested against real VibhavGPT accounts yet.
 
 ## 🎨 Logo and icon
 

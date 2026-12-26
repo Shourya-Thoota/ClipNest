@@ -877,11 +877,12 @@ export function App() {
                   <h4 className="mini-title">Verification notes from the repository</h4>
                   <p>
                     Automatic pasting has worked on the original Mac after fixing a stale
-                    Accessibility grant. The macOS 10.15+ target, universal build, VibhavGPT
-                    sign-in, and cross-Mac sync have not yet been verified end to end; run the
-                    self-test after building and try sign-in on two Macs. Global shortcut and image
-                    pasting have also not been independently verified across apps or macOS
-                    versions.
+                    Accessibility grant. GitHub Actions builds the app for both Intel and Apple
+                    silicon on macOS 15 with Xcode 16.4, and the self-test passes there. The app
+                    has not yet been run on macOS 10.15 or 11 or launched from this build on a
+                    Mac, and VibhavGPT sign-in and cross-Mac sync have not yet been verified end
+                    to end; try sign-in on two Macs. Global shortcut and image pasting have also
+                    not been independently verified across apps or macOS versions.
                   </p>
                 </div>
               </div>
