@@ -319,7 +319,7 @@ async function startSignIn() {
   } catch {
     throw new HttpError(502, "Vibhav sign-in returned an invalid address.");
   }
-  if (parsed.protocol !== "https:" || !/^([a-z0-9-]+\.)*vibhavgpt\.com$/i.test(parsed.hostname)) {
+  if (parsed.protocol !== "https:" || !/^([a-z0-9-]+\.)*(vibhav\.app|vibhavgpt\.com)$/i.test(parsed.hostname)) {
     throw new HttpError(502, "Vibhav sign-in returned an unexpected address.");
   }
   return { state, authUrl: parsed.toString() };
