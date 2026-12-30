@@ -203,7 +203,7 @@ export function App() {
               <p className="hero-sub">
                 Copy something. Copy something else. Find both again. A tiny macOS menu-bar
                 clipboard history for text and images—built in Swift, with automatic PNG conversion
-                and an optional VibhavOS account for synced history across your Macs.
+                and an optional Vibhav account for synced history across your Macs.
               </p>
             </div>
           </div>
@@ -281,7 +281,7 @@ export function App() {
                 <p className="local-text">
                   Out of the box, ClipNest needs no account and no network. Text and images stay on
                   your Mac, in an unencrypted history file you can inspect and delete. Sync is an
-                  optional extra you turn on by signing in with VibhavOS.
+                  optional extra you turn on by signing in with Vibhav.
                 </p>
               </div>
               <div className="local-links">
@@ -347,7 +347,7 @@ export function App() {
                       <th scope="row">Keep history across Macs</th>
                       <td>
                         Optional. Click the person button in the shelf header and choose Sign in
-                        with VibhavOS, then finish in your browser. Every feature still works
+                        with Vibhav, then finish in your browser. Every feature still works
                         without an account.
                       </td>
                     </tr>
@@ -392,7 +392,7 @@ export function App() {
                 Optional, <span className="serif-accent">never required.</span>
               </h2>
               <p className="section-lead">
-                Sign in with VibhavOS only if you want your clipboard history to last longer and
+                Sign in with Vibhav only if you want your clipboard history to last longer and
                 follow you to another Mac. Every feature works signed out.
               </p>
             </div>
@@ -402,7 +402,7 @@ export function App() {
                 <div className="account-brand">
                   <BrandMark className="account-logo" />
                   <div className="account-brand-copy">
-                    <p className="account-kicker">Account · VibhavOS</p>
+                    <p className="account-kicker">Account · Vibhav</p>
                     <p className="account-brand-name">Clipboard Shelf</p>
                   </div>
                   <span className="account-pill">Optional</span>
@@ -451,9 +451,9 @@ export function App() {
                   <div>
                     <dt>Signing in</dt>
                     <dd>
-                      Opens VibhavOS in your browser. VibhavOS’s consent page names the{" "}
+                      Opens Vibhav in your browser. Vibhav’s consent page names the{" "}
                       <strong>Shuttle</strong> app; that is expected, because ClipNest uses the same
-                      VibhavOS sign-in. Your VibhavOS password never touches ClipNest.
+                      Vibhav sign-in. Your Vibhav password never touches ClipNest.
                     </dd>
                   </div>
                   <div>
@@ -614,7 +614,7 @@ export function App() {
                   <div>
                     <dt>Account</dt>
                     <dd>
-                      Optional VibhavOS sign-in for previous history and sync across Macs. The app
+                      Optional Vibhav sign-in for previous history and sync across Macs. The app
                       is fully local until you sign in.
                     </dd>
                   </div>
@@ -632,7 +632,7 @@ export function App() {
               </h2>
               <p className="section-lead">
                 ClipNest keeps history on your Mac and needs no account. If you choose to sign in
-                with VibhavOS, it also syncs your history between your Macs. Either way, it asks
+                with Vibhav, it also syncs your history between your Macs. Either way, it asks
                 macOS for one permission and writes a plain file to disk. Here is what that means.
               </p>
             </div>
@@ -728,7 +728,7 @@ export function App() {
                     ClipNest never contacts the network and nothing leaves your Mac.
                   </p>
                   <p>
-                    Sign-in opens VibhavOS in your browser. ClipNest never sees your VibhavOS
+                    Sign-in opens Vibhav in your browser. ClipNest never sees your Vibhav
                     password. After you approve access, it keeps its own sync token at{" "}
                     <code className="inline-code">
                       ~/Library/Application Support/Clipboard Shelf/account.json
@@ -740,7 +740,7 @@ export function App() {
                   <p>
                     While signed in, clipboard text, images, deletions, and clears sync through{" "}
                     <code className="inline-code">clipnest.vibhavgpt.com</code> and are stored on
-                    that server for your VibhavOS account. The server keeps up to 500 clips and
+                    that server for your Vibhav account. The server keeps up to 500 clips and
                     200 MB per account, accepts clips up to 1 MB of text or 10 MB per image, and
                     limits each sync request to 16 MB.
                   </p>
@@ -756,9 +756,9 @@ export function App() {
                   <div className="privacy-warning">
                     <Icon name="info" className="h-5 w-5" />
                     <p>
-                      <strong>Why does the consent page say Shuttle?</strong> VibhavOS’s approval
+                      <strong>Why does the consent page say Shuttle?</strong> Vibhav’s approval
                       page for ClipNest reuses the Shuttle app’s sign-in, so the screen names
-                      Shuttle. It is the same VibhavOS account, and ClipNest only receives the
+                      Shuttle. It is the same Vibhav account, and ClipNest only receives the
                       account identity it needs to store your history.
                     </p>
                   </div>
@@ -841,7 +841,7 @@ export function App() {
                 <div>
                   <dt>Account</dt>
                   <dd>
-                    Optional VibhavOS sign-in for previous history and sync across Macs. No
+                    Optional Vibhav sign-in for previous history and sync across Macs. No
                     feature requires it.
                   </dd>
                 </div>
@@ -883,7 +883,7 @@ export function App() {
                     Accessibility grant. GitHub Actions builds the app for both Intel and Apple
                     silicon on macOS 15 with Xcode 16.4, and the self-test passes there. The app
                     has not yet been run on macOS 10.15 or 11 or launched from this build on a
-                    Mac, and VibhavOS sign-in and cross-Mac sync have not yet been verified end
+                    Mac, and Vibhav sign-in and cross-Mac sync have not yet been verified end
                     to end; try sign-in on two Macs. Global shortcut and image pasting have also
                     not been independently verified across apps or macOS versions.
                   </p>

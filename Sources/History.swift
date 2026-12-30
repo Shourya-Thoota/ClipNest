@@ -123,7 +123,7 @@ final class History: ObservableObject {
 
     var clearMessage: String {
         if stored != nil {
-            return "Saved items will be removed from this Mac and from your VibhavGPT account. The current clipboard will remain unchanged."
+            return "Saved items will be removed from this Mac and from your Vibhav account. The current clipboard will remain unchanged."
         }
         return "Saved items will be removed from this Mac. The current clipboard will remain unchanged."
     }
@@ -600,30 +600,30 @@ final class History: ObservableObject {
         saveAccountFile()
     }
 
-    // MARK: Sign in with VibhavGPT
+    // MARK: Sign in with Vibhav
 
     func startSignIn() {
         guard !isSigningIn, stored == nil else { return }
         signInError = nil
         signOutError = nil
-        signInMessage = "Contacting VibhavGPT…"
+        signInMessage = "Contacting Vibhav…"
         isSigningIn = true
         apiCall("/api/account/start", method: "POST", body: Data("{}".utf8), timeout: 25) { [weak self] result in
             guard let self = self, self.isSigningIn else { return }
             switch result {
             case .failure(let error):
-                self.failSignIn(self.friendlyNetworkMessage(error, offline: "Could not reach VibhavGPT. Check your connection and try again."))
+                self.failSignIn(self.friendlyNetworkMessage(error, offline: "Could not reach Vibhav. Check your connection and try again."))
             case .success(let (status, data)):
                 guard status == 200,
                       let start = try? JSONDecoder().decode(StartResponse.self, from: data),
                       let url = URL(string: start.authUrl),
                       url.scheme == "https" else {
-                    self.failSignIn(self.serverMessage(data, fallback: "VibhavGPT sign-in could not start. Try again."))
+                    self.failSignIn(self.serverMessage(data, fallback: "Vibhav sign-in could not start. Try again."))
                     return
                 }
                 self.signInState = start.state
                 self.signInStartedAt = Date()
-                self.signInMessage = "Finish signing in with VibhavGPT in your browser."
+                self.signInMessage = "Finish signing in with Vibhav in your browser."
                 _ = NSWorkspace.shared.open(url)
                 self.startSignInPolling()
             }
@@ -668,7 +668,7 @@ final class History: ObservableObject {
             guard self.isSigningIn else { return }
             switch result {
             case .failure:
-                self.signInMessage = "Still waiting for VibhavGPT. Finish in your browser."
+                self.signInMessage = "Still waiting for Vibhav. Finish in your browser."
             case .success(let (status, data)):
                 if status == 200, let poll = try? JSONDecoder().decode(PollResponse.self, from: data) {
                     if poll.status == "complete", let token = poll.token, let account = poll.account {
@@ -676,12 +676,12 @@ final class History: ObservableObject {
                     } else if poll.status == "expired" {
                         self.failSignIn("Sign-in timed out. Try again.")
                     } else if poll.status == "pending" {
-                        self.signInMessage = "Waiting for VibhavGPT. Finish in your browser."
+                        self.signInMessage = "Waiting for Vibhav. Finish in your browser."
                     } else {
-                        self.failSignIn("VibhavGPT sign-in did not finish. Try again.")
+                        self.failSignIn("Vibhav sign-in did not finish. Try again.")
                     }
                 } else {
-                    self.failSignIn(self.serverMessage(data, fallback: "VibhavGPT sign-in failed. Try again."))
+                    self.failSignIn(self.serverMessage(data, fallback: "Vibhav sign-in failed. Try again."))
                 }
             }
         }

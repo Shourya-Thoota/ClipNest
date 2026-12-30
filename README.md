@@ -6,7 +6,7 @@
 
 Copy something. Copy something else. Find both again.
 
-A tiny, local-first macOS menu-bar clipboard history for **text and images**, with automatic PNG conversion and an optional VibhavGPT account for synced history across Macs.<br>
+A tiny, local-first macOS menu-bar clipboard history for **text and images**, with automatic PNG conversion and an optional Vibhav account for synced history across Macs.<br>
 The app itself is called **Clipboard Shelf**. It works on macOS 10.15 Catalina and later as a universal app for Intel and Apple silicon, and it uses the ClipNest logo from [vibhavthoota.dev](https://vibhavthoota.dev/mac-apps/) as its icon.
 
 [🚀 Get started](#-get-started) · [🎮 How to use it](#-how-to-use-it) · [👤 Account & sync](#-account--sync-optional) · [🔐 Privacy](#-privacy--permissions) · [🛠️ Contribute](#%EF%B8%8F-contributing)
@@ -24,7 +24,7 @@ The app itself is called **Clipboard Shelf**. It works on macOS 10.15 Catalina a
 - 🔍 **Find it fast** with search. Image items can be found by searching for “Image.”
 - 🧹 **Keep it tidy** with duplicate removal, individual delete, clear history, and a choice of history limits (10, 25, 50, 100, 250, or 500 items).
 - 🏠 **Local by default.** Without an account, ClipNest has no network feature and your history stays on your Mac.
-- 👤 **Optional VibhavGPT account.** Signing in adds two things only: previous history kept in your account, and the same history on your other signed-in Macs. Every feature works without an account. See [Account & sync](#-account--sync-optional).
+- 👤 **Optional Vibhav account.** Signing in adds two things only: previous history kept in your account, and the same history on your other signed-in Macs. Every feature works without an account. See [Account & sync](#-account--sync-optional).
 
 ## 🚀 Get started
 
@@ -52,7 +52,7 @@ The app is locally signed and is not notarized. If macOS blocks it, Control-clic
 | Open your history | Press **Option + V** or click the clipboard icon in the menu bar |
 | Paste an item | Focus your destination field, open ClipNest, then click the item |
 | Copy without pasting | Click the overlapping-squares button beside the item, then use **Command + V** |
-| Keep history across Macs (optional) | Click the person button in the shelf header, choose **Sign in with VibhavGPT**, then finish in your browser |
+| Keep history across Macs (optional) | Click the person button in the shelf header, choose **Sign in with Vibhav**, then finish in your browser |
 | Find something | Type in the search box |
 | Remove an item | Click its trash button |
 | Change the limit, clear history, or open Accessibility settings | Click the gear button for **Settings** |
@@ -62,7 +62,7 @@ Option + V is a global shortcut while the app is running, so it takes over the u
 
 ## 👤 Account & sync (optional)
 
-ClipNest is fully usable signed out. Signing in with VibhavGPT is optional, and it adds **only** these two things:
+ClipNest is fully usable signed out. Signing in with Vibhav is optional, and it adds **only** these two things:
 
 1. **Previous history.** Your clips are kept in your account, so a new Mac or a fresh build starts with your history already there. Clips that aged out of a smaller local limit are still in your account and come back when you raise the limit (up to the account cap).
 2. **Seamless history from your other devices.** Copy on one signed-in Mac, open ClipNest on another, and it is there. The Mac where you copied uploads within a second or two; every signed-in Mac also checks every 30 seconds and whenever you open ClipNest. Deletions and clears sync too.
@@ -71,13 +71,13 @@ Nothing else about the app changes with an account.
 
 ### Signing in
 
-- Open the shelf, click the **person** button, and choose **Sign in with VibhavGPT**. Your browser opens VibhavGPT; finish signing in there and return to ClipNest. The panel updates by itself, usually within a few seconds.
-- ClipNest uses the same VibhavGPT sign-in flow as the **Shuttle** app, so **VibhavGPT’s consent page names Shuttle**. That is expected. It is the same VibhavGPT account, and ClipNest never sees your VibhavGPT password.
-- The sign-in flow relies on VibhavGPT’s Shuttle connection. If VibhavGPT changes that connection, sign-in may need an update.
+- Open the shelf, click the **person** button, and choose **Sign in with Vibhav**. Your browser opens Vibhav; finish signing in there and return to ClipNest. The panel updates by itself, usually within a few seconds.
+- ClipNest uses the same Vibhav sign-in flow as the **Shuttle** app, so **Vibhav’s consent page names Shuttle**. That is expected. It is the same Vibhav account, and ClipNest never sees your Vibhav password.
+- The sign-in flow relies on Vibhav’s Shuttle connection. If Vibhav changes that connection, sign-in may need an update.
 
 ### How sync works
 
-- Sync goes through the ClipNest website server at `https://clipnest.vibhavgpt.com` (`POST /api/history/sync`). The server stores history for your VibhavGPT account in SQLite. You can override the server for development with the `CLIPNEST_SYNC_SERVER` environment variable.
+- Sync goes through the ClipNest website server at `https://clipnest.vibhavgpt.com` (`POST /api/history/sync`). The server stores history for your Vibhav account in SQLite. You can override the server for development with the `CLIPNEST_SYNC_SERVER` environment variable.
 - On this Mac, the sign-in token is stored separately in `~/Library/Application Support/Clipboard Shelf/account.json` with owner-only permissions (0600). Your local history stays in `history.json` in the same folder.
 - **Session expiry:** each signed-in Mac has its own token. A token expires after **30 days without any sync or account request**. Every signed-in request resets its timer, and a running app checks in every 30 seconds, so active Macs stay signed in. When a token expires, the next sync gets a `401`, and ClipNest signs out on that Mac and shows “Session expired. Sign in again to resume sync.” Synced history stays in the account and comes back when you sign in again (subject to the 500 clips / 200 MB cap). If a clear or delete was still pending, the message warns that older synced clips may come back, because that change never reached the server.
 - **Limits:** the server keeps up to **500 clips and 200 MB per account**. It accepts clips up to 1 MB of text or 10 MB per image, and each sync request is capped at 16 MB. When an account exceeds the cap, the oldest clips are dropped from the server.
@@ -99,7 +99,7 @@ Text up to 1 MB and images up to 10 MB before conversion are supported. Images a
 
 - **Local history** is stored unencrypted at `~/Library/Application Support/Clipboard Shelf/history.json` with normal user file permissions. Images can take up significant disk space. Clearing history doesn’t clear the current system clipboard.
 - **Account token** (`account.json`, when signed in) is stored with owner-only permissions (0600). The token only grants access to your ClipNest sync data, and the server expires it after 30 days without use.
-- **Network:** the app makes no network requests unless you are signing in or signed in. While signed in, it contacts `https://clipnest.vibhavgpt.com` to sync and uses your browser for VibhavGPT sign-in. Synced history is stored unencrypted on the ClipNest server for your VibhavGPT account (see the limits above). Clearing history while signed in clears the synced copy (ClipNest keeps retrying while you stay signed in if the server cannot be reached); signing out sends pending clears and deletes, then revokes the token.
+- **Network:** the app makes no network requests unless you are signing in or signed in. While signed in, it contacts `https://clipnest.vibhavgpt.com` to sync and uses your browser for Vibhav sign-in. Synced history is stored unencrypted on the ClipNest server for your Vibhav account (see the limits above). Clearing history while signed in clears the synced copy (ClipNest keeps retrying while you stay signed in if the server cannot be reached); signing out sends pending clears and deletes, then revokes the token.
 - The app skips several common concealed, transient, and password-manager pasteboard markers. Not every app marks sensitive content, so passwords or other private text **can still be saved** — locally, and on the server if you are signed in. Delete anything you don’t want retained.
 
 ## 🧪 Project status & self-test
@@ -125,7 +125,7 @@ Run it while the app is closed. It uses a temporary history folder and resets th
 
 The job uses the `macos-15` runner and pins Xcode 16.4 (the runner's default) through `DEVELOPER_DIR`. That toolchain still allows the macOS 10.15 deployment target; Xcode 27 and later require macOS 12 or later, so the workflow does not use `macos-latest` or `xcode-27`. The job fails if either the Intel (`x86_64`) or Apple silicon (`arm64`) slice is missing, if `LSMinimumSystemVersion` is not `10.15`, or if either expected `PASS:` line is missing from the self-test output.
 
-**Verification notes:** automatic pasting has worked on the original Mac after fixing a stale Accessibility grant. The macOS 10.15+ compatibility rewrite, universal build script, drawn icon set, VibhavGPT sign-in, and sync client were added in December 2026. The GitHub Actions workflow compiles both slices on macOS 15 with Xcode 16.4 and the self-test passes there; the rebuilt app has not yet been launched on a Mac, and it has not been run on macOS 10.15 or 11. Global shortcut and image pasting haven’t been independently verified end to end across apps or macOS versions, and cross-Mac sync hasn’t been tested against real VibhavGPT accounts yet.
+**Verification notes:** automatic pasting has worked on the original Mac after fixing a stale Accessibility grant. The macOS 10.15+ compatibility rewrite, universal build script, drawn icon set, Vibhav sign-in, and sync client were added in December 2026. The GitHub Actions workflow compiles both slices on macOS 15 with Xcode 16.4 and the self-test passes there; the rebuilt app has not yet been launched on a Mac, and it has not been run on macOS 10.15 or 11. Global shortcut and image pasting haven’t been independently verified end to end across apps or macOS versions, and cross-Mac sync hasn’t been tested against real Vibhav accounts yet.
 
 ## 🎨 Logo and icon
 

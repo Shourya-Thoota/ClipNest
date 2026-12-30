@@ -58,7 +58,7 @@ test("session idle expiry", async (t) => {
   let db = null;
   let shuttleLogoutCalls = 0;
 
-  // Fake VibhavGPT/Shuttle auth server for the real start -> poll sign-in flow.
+  // Fake Vibhav/Shuttle auth server for the real start -> poll sign-in flow.
   const fakeAuth = http.createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
     const send = (status, value) => {

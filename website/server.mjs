@@ -1,8 +1,8 @@
 // ClipNest site + optional account sync server.
 //
 // Serves the built Vite site from dist/ and these JSON endpoints:
-//   POST   /api/account/start      start a VibhavOS sign-in (proxied to the working auth endpoint)
-//   GET    /api/account/poll       finish sign-in, verify the VibhavOS account, return a ClipNest token
+//   POST   /api/account/start      start a Vibhav sign-in (proxied to the working auth endpoint)
+//   GET    /api/account/poll       finish sign-in, verify the Vibhav account, return a ClipNest token
 //   GET    /api/account/me         current account for a ClipNest token
 //   POST   /api/account/signout    revoke the ClipNest token
 //   POST   /api/history/sync       push local changes, pull changes from other Macs
@@ -272,7 +272,7 @@ async function readJson(req) {
   return value;
 }
 
-// VibhavOS sign-in --------------------------------------------------------
+// Vibhav sign-in --------------------------------------------------------
 
 const completedSignIns = new Map();
 
@@ -297,7 +297,7 @@ async function shuttleRequest(pathname, { method = "GET", body, session } = {}) 
       signal: AbortSignal.timeout(12000),
     });
   } catch {
-    throw new HttpError(502, "VibhavOS sign-in could not be reached. Check your connection and try again.");
+    throw new HttpError(502, "Vibhav sign-in could not be reached. Check your connection and try again.");
   }
   const data = await response.json().catch(() => ({}));
   return { status: response.status, ok: response.ok, data };
@@ -311,16 +311,16 @@ async function startSignIn() {
   const state = result.data?.state;
   const authUrl = result.data?.authUrl;
   if (!result.ok || typeof state !== "string" || !SHUTTLE_STATE_RE.test(state) || typeof authUrl !== "string") {
-    throw new HttpError(502, "VibhavOS sign-in is not available right now. Try again.");
+    throw new HttpError(502, "Vibhav sign-in is not available right now. Try again.");
   }
   let parsed;
   try {
     parsed = new URL(authUrl);
   } catch {
-    throw new HttpError(502, "VibhavOS sign-in returned an invalid address.");
+    throw new HttpError(502, "Vibhav sign-in returned an invalid address.");
   }
   if (parsed.protocol !== "https:" || !/^([a-z0-9-]+\.)*vibhavgpt\.com$/i.test(parsed.hostname)) {
-    throw new HttpError(502, "VibhavOS sign-in returned an unexpected address.");
+    throw new HttpError(502, "Vibhav sign-in returned an unexpected address.");
   }
   return { state, authUrl: parsed.toString() };
 }
@@ -337,7 +337,7 @@ async function pollSignIn(state) {
   const result = await shuttleRequest(`/api/auth/poll?state=${encodeURIComponent(state)}`);
   if (result.status === 404) return { status: "expired" };
   if (!result.ok) {
-    throw new HttpError(502, "VibhavOS sign-in could not be checked. Try again.");
+    throw new HttpError(502, "Vibhav sign-in could not be checked. Try again.");
   }
   if (result.data?.status === "pending") return { status: "pending" };
   if (result.data?.status !== "complete") return { status: "expired" };
@@ -345,7 +345,7 @@ async function pollSignIn(state) {
   const shuttleSession = result.data.sessionId;
   const polledAccount = result.data.account;
   if (typeof shuttleSession !== "string" || !polledAccount?.account_id) {
-    throw new HttpError(502, "VibhavOS sign-in did not return an account.");
+    throw new HttpError(502, "Vibhav sign-in did not return an account.");
   }
 
   // Confirm the Shuttle session belongs to that account before trusting it.
@@ -356,7 +356,7 @@ async function pollSignIn(state) {
     !verifiedAccount?.account_id ||
     verifiedAccount.account_id !== polledAccount.account_id
   ) {
-    throw new HttpError(502, "VibhavOS sign-in could not be verified. Try again.");
+    throw new HttpError(502, "Vibhav sign-in could not be verified. Try again.");
   }
 
   // Use the transient Shuttle session only for this verification, then revoke it.

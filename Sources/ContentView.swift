@@ -244,7 +244,7 @@ struct ContentView: View {
             }
             HeaderButton(
                 image: AppIcons.image(.person, size: 18),
-                label: history.isSignedIn ? "Account and sync" : "Sign in with VibhavGPT",
+                label: history.isSignedIn ? "Account and sync" : "Sign in with Vibhav",
                 active: panel == .account
             ) {
                 panel = panel == .account ? .shelf : .account
@@ -320,7 +320,7 @@ struct ContentView: View {
             if history.isSyncing { return "Syncing history…" }
             if let error = history.signOutError, !error.isEmpty { return "Sign-out did not finish" }
             if let error = history.syncError, !error.isEmpty { return "Sync needs attention" }
-            return "Synced with VibhavGPT"
+            return "Synced with Vibhav"
         }
         if let error = history.syncError, !error.isEmpty { return "Account needs attention" }
         return "Click an item to paste"
@@ -576,7 +576,7 @@ struct SettingsView: View {
     let openAccount: () -> Void
 
     private var accountSubtitle: String {
-        if history.isSigningIn { return "Waiting for VibhavGPT…" }
+        if history.isSigningIn { return "Waiting for Vibhav…" }
         if let account = history.account { return account.info.email }
         return "Optional: keep history across your Macs"
     }
@@ -621,7 +621,7 @@ struct SettingsView: View {
                     VStack(spacing: 0) {
                         MenuRow(
                             icon: .person,
-                            title: history.isSignedIn ? "Account & Sync" : "Sign in with VibhavGPT",
+                            title: history.isSignedIn ? "Account & Sync" : "Sign in with Vibhav",
                             subtitle: accountSubtitle,
                             action: openAccount
                         )
@@ -718,7 +718,7 @@ struct AccountView: View {
             Text("Keep your history, across your Macs")
                 .font(.system(size: 14, weight: .semibold))
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Sign in with VibhavGPT to keep previous clips and pick up where you left off on another Mac. Until you sign in, history stays on this Mac only.")
+            Text("Sign in with Vibhav to keep previous clips and pick up where you left off on another Mac. Until you sign in, history stays on this Mac only.")
                 .font(.system(size: 12))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -728,10 +728,10 @@ struct AccountView: View {
             if let error = history.signInError, !error.isEmpty {
                 Notice(text: error)
             }
-            PanelButton(title: "Sign in with VibhavGPT", role: .primary) {
+            PanelButton(title: "Sign in with Vibhav", role: .primary) {
                 history.startSignIn()
             }
-            Text("VibhavGPT's consent page names the Shuttle app. That is expected: ClipNest uses the same VibhavGPT account.")
+            Text("Vibhav's consent page names the Shuttle app. That is expected: ClipNest uses the same Vibhav account.")
                 .font(.system(size: 10))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -742,13 +742,13 @@ struct AccountView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Finish in your browser")
                 .font(.system(size: 14, weight: .semibold))
-            Text("A VibhavGPT page should be open in your browser. Sign in and approve access; this panel updates by itself.")
+            Text("A Vibhav page should be open in your browser. Sign in and approve access; this panel updates by itself.")
                 .font(.system(size: 12))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 6) {
                 Image(nsImage: AppIcons.image(.person, size: 14, color: .secondaryLabelColor))
-                Text(history.signInMessage.isEmpty ? "Waiting for VibhavGPT…" : history.signInMessage)
+                Text(history.signInMessage.isEmpty ? "Waiting for Vibhav…" : history.signInMessage)
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
