@@ -460,7 +460,7 @@ export function App() {
                     <dt>What syncs</dt>
                     <dd>
                       Clipboard text, images, deletions, and clears, through{" "}
-                      <code className="inline-code">clipnest.vibhavgpt.com</code>. The server keeps
+                      <code className="inline-code">clipnest.vibhav.app</code>. The server keeps
                       up to 500 clips and 200 MB per account. Clips you delete or clear are removed
                       from it too.
                     </dd>
@@ -739,7 +739,7 @@ export function App() {
                   </p>
                   <p>
                     While signed in, clipboard text, images, deletions, and clears sync through{" "}
-                    <code className="inline-code">clipnest.vibhavgpt.com</code> and are stored on
+                    <code className="inline-code">clipnest.vibhav.app</code> and are stored on
                     that server for your Vibhav account. The server keeps up to 500 clips and
                     200 MB per account, accepts clips up to 1 MB of text or 10 MB per image, and
                     limits each sync request to 16 MB.

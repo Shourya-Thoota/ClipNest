@@ -31,6 +31,21 @@ const PUBLIC_ORIGIN = (
   process.env.CLIPNEST_PUBLIC_ORIGIN || "https://clipnest.vibhavgpt.com"
 ).replace(/\/+$/, "");
 
+// The website moved here from clipnest.vibhavgpt.com. Installed Mac apps sync with the former address,
+// so its API keeps answering there and only pages are forwarded.
+const SITE_ORIGIN = "https://clipnest.vibhav.app";
+const FORMER_HOST = "clipnest.vibhavgpt.com";
+
+function forwardedAddress(req, url) {
+  if (req.method !== "GET" && req.method !== "HEAD") return null;
+  if (String(req.headers.host || "").toLowerCase().replace(/:\d+$/, "") !== FORMER_HOST) return null;
+  if (/\.[A-Za-z0-9]+$/.test(url.pathname)) return null;
+  const target = new URL(SITE_ORIGIN);
+  target.pathname = url.pathname;
+  target.search = url.search;
+  return target.href;
+}
+
 // Product limits. Keep these in step with Sources/History.swift and the site privacy notes.
 const MAX_CLIPS = 500;
 const MAX_ACCOUNT_BYTES = 200 * 1024 * 1024;
@@ -686,7 +701,14 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith("/api/")) {
       await handleApi(req, res, url);
     } else {
-      handleStatic(req, res, url);
+      const moved = forwardedAddress(req, url);
+      if (moved) {
+        // Temporary for now: browsers remember a permanent redirect.
+        res.writeHead(302, { Location: moved, "Cache-Control": "no-store" });
+        res.end();
+      } else {
+        handleStatic(req, res, url);
+      }
     }
   } catch (error) {
     if (res.headersSent) {

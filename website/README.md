@@ -47,7 +47,7 @@ The repository is ready for Railway’s default Railpack builder. The repo root 
    - `CLIPNEST_DATA_DIR` — folder for `clipnest.sqlite` (default: `/data` when it exists, otherwise `website/.data`).
    - `VIBHAVGPT_AUTH_URL` — Vibhav auth service used to start and poll sign-in (default `https://shuttle.vibhavgpt.com`). The variable name and default host stay unchanged while the auth service is still on `vibhavgpt.com`, so existing deployments keep working.
    - `CLIPNEST_PUBLIC_ORIGIN` — origin sent as `Origin` when calling Vibhav auth, and the fallback base for parsing request URLs (default `https://clipnest.vibhavgpt.com`, the live site host; unchanged while the site stays on that host).
-6. Add a public domain under **Settings → Networking** if needed. The canonical URL, Open Graph and Twitter tags, and `og:image` URLs in `index.html` point to `https://clipnest.vibhavgpt.com`; update them if the site moves.
+6. Add a public domain under **Settings → Networking** if needed. The canonical URL, Open Graph and Twitter tags, and `og:image` URLs in `index.html` point to `https://clipnest.vibhav.app`; update them if the site moves.
 
 What happens:
 
