@@ -25,10 +25,10 @@ const DIST_DIR = path.join(__dirname, "dist");
 const DATA_DIR =
   process.env.CLIPNEST_DATA_DIR || (fs.existsSync("/data") ? "/data" : path.join(__dirname, ".data"));
 const VIBHAVGPT_AUTH_URL = (
-  process.env.VIBHAVGPT_AUTH_URL || "https://shuttle.vibhavgpt.com"
+  process.env.VIBHAVGPT_AUTH_URL || "https://shuttle.vibhav.app"
 ).replace(/\/+$/, "");
 const PUBLIC_ORIGIN = (
-  process.env.CLIPNEST_PUBLIC_ORIGIN || "https://clipnest.vibhavgpt.com"
+  process.env.CLIPNEST_PUBLIC_ORIGIN || "https://clipnest.vibhav.app"
 ).replace(/\/+$/, "");
 
 // The website moved here from clipnest.vibhavgpt.com. Installed Mac apps sync with the former address,

@@ -169,7 +169,7 @@ final class History: ObservableObject {
     private var syncServer: String {
         let env = ProcessInfo.processInfo.environment["CLIPNEST_SYNC_SERVER"]
         let saved = UserDefaults.standard.string(forKey: "syncServer")
-        var base = env ?? saved ?? "https://clipnest.vibhavgpt.com"
+        var base = env ?? saved ?? "https://clipnest.vibhav.app"
         while base.hasSuffix("/") { base.removeLast() }
         return base
     }

@@ -77,7 +77,7 @@ Nothing else about the app changes with an account.
 
 ### How sync works
 
-- Sync goes through the ClipNest website server at `https://clipnest.vibhavgpt.com` (`POST /api/history/sync`). The server stores history for your Vibhav account in SQLite. You can override the server for development with the `CLIPNEST_SYNC_SERVER` environment variable.
+- Sync goes through the ClipNest website server at `https://clipnest.vibhav.app` (`POST /api/history/sync`). The server stores history for your Vibhav account in SQLite. You can override the server for development with the `CLIPNEST_SYNC_SERVER` environment variable.
 - On this Mac, the sign-in token is stored separately in `~/Library/Application Support/Clipboard Shelf/account.json` with owner-only permissions (0600). Your local history stays in `history.json` in the same folder.
 - **Session expiry:** each signed-in Mac has its own token. A token expires after **30 days without any sync or account request**. Every signed-in request resets its timer, and a running app checks in every 30 seconds, so active Macs stay signed in. When a token expires, the next sync gets a `401`, and ClipNest signs out on that Mac and shows “Session expired. Sign in again to resume sync.” Synced history stays in the account and comes back when you sign in again (subject to the 500 clips / 200 MB cap). If a clear or delete was still pending, the message warns that older synced clips may come back, because that change never reached the server.
 - **Limits:** the server keeps up to **500 clips and 200 MB per account**. It accepts clips up to 1 MB of text or 10 MB per image, and each sync request is capped at 16 MB. When an account exceeds the cap, the oldest clips are dropped from the server.
@@ -99,7 +99,7 @@ Text up to 1 MB and images up to 10 MB before conversion are supported. Images a
 
 - **Local history** is stored unencrypted at `~/Library/Application Support/Clipboard Shelf/history.json` with normal user file permissions. Images can take up significant disk space. Clearing history doesn’t clear the current system clipboard.
 - **Account token** (`account.json`, when signed in) is stored with owner-only permissions (0600). The token only grants access to your ClipNest sync data, and the server expires it after 30 days without use.
-- **Network:** the app makes no network requests unless you are signing in or signed in. While signed in, it contacts `https://clipnest.vibhavgpt.com` to sync and uses your browser for Vibhav sign-in. Synced history is stored unencrypted on the ClipNest server for your Vibhav account (see the limits above). Clearing history while signed in clears the synced copy (ClipNest keeps retrying while you stay signed in if the server cannot be reached); signing out sends pending clears and deletes, then revokes the token.
+- **Network:** the app makes no network requests unless you are signing in or signed in. While signed in, it contacts `https://clipnest.vibhav.app` to sync and uses your browser for Vibhav sign-in. Synced history is stored unencrypted on the ClipNest server for your Vibhav account (see the limits above). Clearing history while signed in clears the synced copy (ClipNest keeps retrying while you stay signed in if the server cannot be reached); signing out sends pending clears and deletes, then revokes the token.
 - The app skips several common concealed, transient, and password-manager pasteboard markers. Not every app marks sensitive content, so passwords or other private text **can still be saved** — locally, and on the server if you are signed in. Delete anything you don’t want retained.
 
 ## 🧪 Project status & self-test
@@ -137,7 +137,7 @@ The website and the optional account/sync API live in [`website/`](website/READM
 
 For Railway, connect the repository and leave the root directory empty (the default), or set it to `website`. The root `package.json` builds the site and runs `website/server.mjs` on `PORT`.
 
-**Attach a Railway volume** so synced history survives deploys: mount it at `/data` (the server uses `/data` automatically when it exists) or set `CLIPNEST_DATA_DIR` to your mount path. Without a volume, the SQLite database is ephemeral. Optional environment variables: `VIBHAVGPT_AUTH_URL` (default `https://shuttle.vibhavgpt.com`) and `CLIPNEST_PUBLIC_ORIGIN` (default `https://clipnest.vibhavgpt.com`). See [`website/README.md`](website/README.md#railway) for details.
+**Attach a Railway volume** so synced history survives deploys: mount it at `/data` (the server uses `/data` automatically when it exists) or set `CLIPNEST_DATA_DIR` to your mount path. Without a volume, the SQLite database is ephemeral. Optional environment variables: `VIBHAVGPT_AUTH_URL` (default `https://shuttle.vibhav.app`) and `CLIPNEST_PUBLIC_ORIGIN` (default `https://clipnest.vibhav.app`). See [`website/README.md`](website/README.md#railway) for details.
 
 ## 🛠️ Contributing
 
